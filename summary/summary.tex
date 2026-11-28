@@ -39,11 +39,7 @@ The pair separation is computed in the LCMS following Eqs.~13-15 of Commun.\ Phy
 \rho_\text{side} = -r_x\sin\varphi+r_y\cos\varphi, \qquad
 \rho_\text{long} = \frac{K_0r_z-K_zt}{\sqrt{K_0^2-K_z^2}},
 \end{gather*}
-where $K=(p_1+p_2)/2$ and $r=x_1-x_2=(t,\mathbf r)$ are taken in the lab frame, $k_T$ is the transverse part of $K$, and $\varphi$ is its azimuthal angle.
-
-In the LCMS this is $\boldsymbol\rho=\mathbf r'-\boldsymbol\beta't'$. It is the vector conjugate to $\mathbf q$ in the Bose-Einstein phase, because $q^0=\boldsymbol\beta\cdot\mathbf q$ gives $q\cdot x=-\mathbf q\cdot\boldsymbol\rho$. The formulas agree with an explicit \texttt{ROOT::Math} boost to $5\times10^{-15}$.
-
-After all cuts, 94\,508 pairs remain. For 37\% of them at least one component $|\rho_i|$ exceeds 100 fm. These pairs contain a pion from a long-lived weak decay ($K^0_S$, $\Lambda$, $K^\pm$) that happened centimetres to metres from the collision. They fall into the overflow bins and are therefore not part of $D$ in our normalisation.
+where $K=(p_1+p_2)/2$ and $r=x_1-x_2=(t,\mathbf r)$ are taken in the lab frame, $k_T$ is the transverse part of $K$, and $\varphi$ is its azimuthal angle. In the LCMS this is $\boldsymbol\rho=\mathbf r'-\boldsymbol\beta't'$. It is the vector conjugate to $\mathbf q$ in the Bose-Einstein phase, because $q^0=\boldsymbol\beta\cdot\mathbf q$ gives $q\cdot x=-\mathbf q\cdot\boldsymbol\rho$. The formulas agree with an explicit \texttt{ROOT::Math} boost to $5\times10^{-15}$. After all cuts, 94\,508 pairs remain. For 37\% of them at least one component $|\rho_i|$ exceeds 100 fm. These pairs contain a pion from a long-lived weak decay ($K^0_S$, $\Lambda$, $K^\pm$) that happened centimetres to metres from the collision. They fall into the overflow bins and are therefore not part of $D$ in our normalisation.
 
 \begin{center}
 \includegraphics[width=\textwidth]{../plots/D_slices.png}\\[-2pt]

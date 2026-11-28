@@ -1,6 +1,9 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=1.4cm,top=1.2cm,bottom=1.3cm]{geometry}
+\PassOptionsToPackage{table}{xcolor}
 \usepackage{graphicx,booktabs,array,tabularx,amsmath,siunitx,xcolor,enumitem}
+\usepackage{arydshln}
+\setlength{\dashlinedash}{2pt}\setlength{\dashlinegap}{2pt}
 \usepackage[hidelinks]{hyperref}
 \setlist{nosep,leftmargin=1.2em}
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
@@ -21,15 +24,15 @@ Input: the pre-generated EPOS Au+Au $\sqrt{s_{NN}}=200$~GeV dataset provided wit
 \renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Choice} & \textbf{Value} & \textbf{Justification} \\ \midrule
-Particles & $\pi^+$ (\texttt{id==120}, \texttt{ist==0}), $E=\sqrt{m^2+p^2}$ & Identical bosons. The \texttt{e} branch holds the mass (0.1380 to 0.1396 GeV). \\
-Acceptance & $0.15<p_T<1.0$ GeV/$c$, $|\eta|<1$ & STAR/PHENIX-like cuts, as in the group's EPOS studies. \\
-Pair $k_T$ & $0.20\le k_T<0.30$ GeV/$c$ & Two standard 50 MeV bins merged for the best pair statistics. \\
-Frame & LCMS, Bertsch-Pratt (out, side, long) & $K_\text{long}=0$. The source is much more spherical than in the PCMS. \\
-Pair cut & $Q_\text{LCMS}<\sqrt{0.15\,\text{GeV}\cdot m_T}=0.207$ GeV/$c$ & Keeps the femtoscopic region, as in arXiv:2611.00996, 2611.08069 and 2610.16786 (originally arXiv:2511.01808). Wide-angle pairs come from other homogeneity regions. \\
-$D(\boldsymbol\rho)$ grid & $211^3$ bins over $\pm100$ fm ($\Delta\rho=0.95$ fm) & As in arXiv:2611.00996. Odd $N$ puts $\rho=0$ at a bin centre. \\
+\textbf{Choice} & \textbf{Value} & \textbf{Justification} \\ \midrule \arrayrulecolor{black!35}
+Particles & $\pi^+$ (\texttt{id==120}, \texttt{ist==0}), $E=\sqrt{m^2+p^2}$ & Identical bosons. The \texttt{e} branch holds the mass (0.1380 to 0.1396 GeV). \\ \hdashline
+Acceptance & $0.15<p_T<1.0$ GeV/$c$, $|\eta|<1$ & STAR/PHENIX-like cuts, as in the group's EPOS studies. \\ \hdashline
+Pair $k_T$ & $0.20\le k_T<0.30$ GeV/$c$ & Two standard 50 MeV bins merged for the best pair statistics. \\ \hdashline
+Frame & LCMS, Bertsch-Pratt (out, side, long) & $K_\text{long}=0$. The source is much more spherical than in the PCMS. \\ \hdashline
+Pair cut & $Q_\text{LCMS}<\sqrt{0.15\,\text{GeV}\cdot m_T}=0.207$ GeV/$c$ & Keeps the femtoscopic region, as in arXiv:2611.00996, 2611.08069 and 2610.16786 (originally arXiv:2511.01808). Wide-angle pairs come from other homogeneity regions. \\ \hdashline
+$D(\boldsymbol\rho)$ grid & $211^3$ bins over $\pm100$ fm ($\Delta\rho=0.95$ fm) & As in arXiv:2611.00996. Odd $N$ puts $\rho=0$ at a bin centre. \\ \hdashline
 Symmetrisation & Each pair at $+\boldsymbol\rho$ and $-\boldsymbol\rho$, weight $\tfrac12$ & $D(\boldsymbol\rho)=D(-\boldsymbol\rho)$ holds exactly, so the FFT is real. \\
-\bottomrule
+\arrayrulecolor{black}\bottomrule
 \end{tabularx}
 \end{center}
 

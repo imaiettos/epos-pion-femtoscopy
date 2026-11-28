@@ -50,7 +50,12 @@ where $K=(p_1+p_2)/2$ and $r=x_1-x_2=(t,\mathbf r)$ are taken in the lab frame, 
 \end{center}
 
 \sect{2\quad From $D(\boldsymbol\rho)$ to $C(\mathbf q)$ with FFT}
-No final-state interactions, plane waves: $C(\mathbf q)=1+\mathrm{Re}\,F[D](\mathbf q)/F[D](0)$ with $F[D](\mathbf q)=\sum_{\boldsymbol\rho}D(\boldsymbol\rho)\,e^{i\mathbf q\cdot\boldsymbol\rho/\hbar c}$. This is computed with FFTW (3D real-to-complex, ROOT \texttt{TVirtualFFT}), after a circular shift that puts $\rho=0$ at index 0.
+Neglecting final-state interactions (plane waves), the correlation function is
+\[
+C(\mathbf q)=1+\frac{\mathrm{Re}\,F[D](\mathbf q)}{F[D](0)},\qquad
+F[D](\mathbf q)=\sum_{\boldsymbol\rho}D(\boldsymbol\rho)\,e^{i\mathbf q\cdot\boldsymbol\rho/\hbar c}.
+\]
+It is computed with FFTW (3D real-to-complex, ROOT \texttt{TVirtualFFT}), after a circular shift that puts $\rho=0$ at index 0.
 The $\rho$ range of the grid sets the momentum resolution, $\Delta q=2\pi\hbar c/200\,\text{fm}=6.2$ MeV/$c$, and the bin width sets the reach, $|q_i|\le0.65$ GeV/$c$ (Nyquist limit). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. For the systematics the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
 
 \sect{3\quad 3D Lévy fit}

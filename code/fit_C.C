@@ -1,4 +1,4 @@
-// fit_C.C -- Step 5: fit the 3D correlation function from make_C.C with
+// fit_C.C: Step 5: fit the 3D correlation function from make_C.C with
 //
 //   C(q) = 1 + lambda * exp( -[ (qo^2 Ro^2 + qs^2 Rs^2 + ql^2 Rl^2) / (hbar c)^2 ]^(alpha/2) )
 //
@@ -106,7 +106,7 @@ void fit_C(const char* infile = "results/C_kT200_300.root", const char* tag = "d
   const int n = hC->GetNbinsX(), h = (n - 1)/2;
   const double dq = hC->GetXaxis()->GetBinWidth(1);
 
-  // ---------------------------------------------------------- 3D fit points
+  // 3D fit points
   // independent half: ml > 0, or ml == 0 and ms > 0, or ml == ms == 0 and mo > 0
   vector<QPoint> pts;
   for (int mo = -h; mo <= h; mo++)
@@ -126,7 +126,7 @@ void fit_C(const char* infile = "results/C_kT200_300.root", const char* tag = "d
                      {1.0, 6.0, 5.0, 7.0, fixA ? alphaFix : 1.5},
                      {0.0, 0.5, 0.5, 0.5, 0.2}, {2.0, 30., 30., 30., 2.0},
                      {false, false, false, false, fixA});
-  // errors scaled with sqrt(chi2/NDF) (uniform errors: required; block errors: if chi2/NDF > 1)
+  // errors scaled with sqrt(chi2/NDF) (uniform errors: required. Block errors: if chi2/NDF > 1)
   const double scale = sqrt(errMode == 1 ? r3.chi2/r3.ndf : max(1.0, r3.chi2/r3.ndf));
 
   printf("\n[%s] 3D fit, |q| < %.2f GeV/c, %s errors%s, %zu points, status %d\n", tag, qMax,
@@ -141,7 +141,7 @@ void fit_C(const char* infile = "results/C_kT200_300.root", const char* tag = "d
          r3.par[0], r3.err[0]*scale, r3.par[1], r3.err[1]*scale, r3.par[2], r3.err[2]*scale,
          r3.par[3], r3.err[3]*scale, r3.par[4], r3.err[4]*scale, r3.chi2/r3.ndf);
 
-  // ---------------------------------------------------------- 1D slice fits
+  // 1D slice fits
   const char* names[3] = {"out", "side", "long"};
   TH1D* hS[3];
   FitResult r1[3];
@@ -164,7 +164,7 @@ void fit_C(const char* infile = "results/C_kT200_300.root", const char* tag = "d
 
   if (string(plotBase).empty()) return;
 
-  // ---------------------------------------------------------- plot: slices + fits + pulls
+  // plot: slices + fits + pulls
   // Publication style: fonts in pixels (font 43) so they stay readable at page width,
   // identical linear q axes on all three columns. Top: C slice with the slice of the
   // 3D fit (solid) and the 1D fit of that slice (dashed). Bottom: pulls (data - fit)/sigma.
@@ -214,7 +214,7 @@ void fit_C(const char* infile = "results/C_kT200_300.root", const char* tag = "d
     bot->SetMargin(0.18, 0.03, 0.42, 0.02);
     top->Draw(); bot->Draw();
 
-    // ---- top: data and fits
+    // top: data and fits
     top->cd();
     TH1D* hd = (TH1D*)hS[a]->Clone(Form("data_%d", a));
     hd->SetMarkerStyle(20); hd->SetMarkerSize(1.1);
@@ -254,7 +254,7 @@ void fit_C(const char* infile = "results/C_kT200_300.root", const char* tag = "d
     y -= dy;
     tex.DrawLatex(x0, y, Form("#color[%d]{1D: #lambda = %.3f #pm %.3f}", kAzure + 2, r1[a].par[0], r1[a].err[0]));
 
-    // ---- bottom: pulls
+    // bottom: pulls
     bot->cd();
     hp3[a]->SetMarkerStyle(20); hp3[a]->SetMarkerSize(0.9);
     hp3[a]->SetMarkerColor(kRed + 1); hp3[a]->SetLineColor(kRed + 1);

@@ -1,4 +1,4 @@
-# Step 5 — 3D Lévy fit of C(q) (2026-11-28)
+# Step 5: 3D Lévy fit of C(q) (2026-11-28)
 
 Code: `code/fit_C.C`. Logs: `results/fit_variants.log`. Figure: `plots/C_fit.png/.pdf`.
 
@@ -32,20 +32,20 @@ Fit status 0 in all cases (converged).
 | default (211 bins, ±100 fm, \|q\| < 0.3, block errors) | 1.099 | 8.82 | 8.22 | 9.11 | 1.366 | 1.76 |
 | \|q\| < 0.2 GeV/c | 1.099 | 8.82 | 8.22 | 9.11 | 1.366 | 1.96 |
 | \|q\| < 0.4 GeV/c | 1.099 | 8.82 | 8.22 | 9.11 | 1.366 | 1.69 |
-| uniform errors (scaled to χ²/NDF = 1) | 1.072 | 8.42 | 7.45 | 9.27 | 1.430 | – |
+| uniform errors (scaled to χ²/NDF = 1) | 1.072 | 8.42 | 7.45 | 9.27 | 1.430 | not given |
 | grid 317 bins, ±150 fm (Δq = 4.1 MeV/c) | 1.057 | 8.59 | 7.98 | 8.89 | 1.399 | 1.75 |
 | grid 311 bins, ±100 fm | 1.097 | 8.83 | 8.20 | 9.08 | 1.368 | 1.71 |
 | grid 111 bins, ±100 fm, \|q\| < 0.2 | 1.106 | 8.92 | 8.31 | 9.13 | 1.355 | 2.05 |
 | **α fixed to 2 (Gaussian)** | 0.808 | 6.62 | 5.98 | 7.05 | 2 | 1.91 |
 | **α fixed to 1 (exponential/Cauchy)** | 1.584 | 13.40 | 12.86 | 13.40 | 1 | 1.87 |
 
-- **The fit range does not matter** (identical parameters for 0.2/0.3/0.4). C is already exactly 1 above ~0.12 GeV/c (no long-range background in a model), so the extra points carry no information on the parameters; they only change χ²/NDF.
+- **The fit range does not matter** (identical parameters for 0.2/0.3/0.4). C is already exactly 1 above ~0.12 GeV/c (no long-range background in a model), so the extra points carry no information on the parameters. They only change χ²/NDF.
 - **The error model and the q resolution do matter.**
-  - Uniform errors give more weight to the many large-q points; they shift R_side by −0.8 fm.
+  - Uniform errors give more weight to the many large-q points. They shift R_side by −0.8 fm.
   - The finer Δq of the ±150 fm grid brings λ closer to 1 (1.057).
 - **Systematic uncertainty** = the largest deviation from the default among the error-model and grid variants (uniform, 317/±150, 311, 111):
   - λ ± 0.042, R_out ± 0.40 fm, R_side ± 0.77 fm, R_long ± 0.22 fm, α ± 0.064.
-  - These are 10–30 times the statistical errors, so they dominate.
+  - These are 10-30 times the statistical errors, so they dominate.
 
 **Final:** λ = 1.10 ± 0.003 (stat) ± 0.04 (syst), R_out = 8.82 ± 0.03 ± 0.40 fm, R_side = 8.22 ± 0.03 ± 0.77 fm, R_long = 9.11 ± 0.03 ± 0.22 fm, **α = 1.37 ± 0.004 ± 0.06**.
 
@@ -57,12 +57,12 @@ Fit status 0 in all cases (converged).
 2. **Direction dependence.**
    - The 1D slice fits want different α: long 1.16, out 1.60, side 1.74.
    - A single α cannot describe all three slices. The pull panels of `C_fit.png` show the 3D fit below the data in side and above it at small q_long, while the 1D fits have pulls ≈ 0. Hence χ²/NDF = 1.76 for the 3D fit.
-   - Physically, the longitudinal direction has the heaviest tail (strong longitudinal expansion; long-lived resonances emit at late times, which also enters ρ_long through the time term).
+   - Physically, the longitudinal direction has the heaviest tail (strong longitudinal expansion, and long-lived resonances emit at late times, which also enters ρ_long through the time term).
    - The common α of the 3D fit is a compromise and also pulls R_side up (8.2 fm in 3D vs 6.7 fm from the side slice alone), because R and α are strongly correlated.
 3. **λ ≈ 1.**
-   - By construction C(0) = 2. λ deviates from 1 only because the Lévy shape does not match the very first q bins exactly (finer Δq → λ = 1.057; 1D out/side λ = 1.01/0.99).
+   - By construction C(0) = 2. λ deviates from 1 only because the Lévy shape does not match the very first q bins exactly (finer Δq gives λ = 1.057, and the 1D out/side fits give λ = 1.01/0.99).
    - λ ≥ 0 was imposed and never reached.
-   - With a normalisation that includes the 37 % of pairs in the long-lived-decay halo (as in the papers), the intercept would instead be about 0.63 × the fitted λ, i.e. the usual core–halo λ < 1.
+   - With a normalisation that includes the 37 % of pairs in the long-lived-decay halo (as in the papers), the intercept would instead be about 0.63 × the fitted λ, i.e. the usual core-halo λ < 1.
 4. **Radii.**
    - R_long > R_out > R_side (9.1, 8.8, 8.2 fm), with R_out/R_side ≈ 1.07.
    - A ratio slightly above 1 is what one expects from a finite emission duration, which enters ρ_out through the time term (β_T Δt).

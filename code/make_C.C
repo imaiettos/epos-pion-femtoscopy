@@ -1,4 +1,4 @@
-// make_C.C -- Step 4: Bose-Einstein correlation function from D(rho) by FFT.
+// make_C.C: Step 4: Bose-Einstein correlation function from D(rho) by FFT.
 //
 //   C(q) = 1 + Re F[D](q) / F[D](0),   F[D](q) = sum_rho D(rho) exp(i q.rho / hbar c)
 //
@@ -10,7 +10,7 @@
 //   q_m = m * dq,  m = -(N-1)/2 ... (N-1)/2,  dq = 2 pi hbar c / (2 RHO_MAX).
 //
 // Errors: the 30 events are 6 hydro events x 5 freeze-out samples. C(q) is
-// also computed for each of the 6 blocks; the error of the full C is the
+// also computed for each of the 6 blocks. The error of the full C is the
 // standard deviation over blocks / sqrt(6).
 //
 // Run (from analysis_task/):
@@ -34,7 +34,7 @@ const int    EVENTS_PER_BLOCK = 5;   // freeze-out samples per hydro event
 struct Rho { double out, side, lng; int evt; };
 
 // D(rho) on an n^3 grid over [-rhoMax, rhoMax], symmetric filling (+rho and -rho, weight 1/2).
-// block < 0: all events; otherwise only events of that hydro block.
+// block < 0: all events. Otherwise only events of that hydro block.
 TH3D* FillD(const vector<Rho>& pairs, int n, double rhoMax, int block, const char* name)
 {
   TH3D* h = new TH3D(name, ";#rho_{out} [fm];#rho_{side} [fm];#rho_{long} [fm]",
@@ -53,7 +53,7 @@ TH3D* FillD(const vector<Rho>& pairs, int n, double rhoMax, int block, const cha
 inline int Offset(int a, int n) { return a <= (n - 1)/2 ? a : a - n; }
 inline int BinOf(int m, int n)  { return m + (n - 1)/2 + 1; }      // histogram bin of offset m
 
-// C(q) from D(rho). Returns a TH3D on the q grid; maxImRel = max |Im F| / F(0).
+// C(q) from D(rho). Returns a TH3D on the q grid. MaxImRel = max |Im F| / F(0).
 TH3D* CorrelationFromD(const TH3D* hD, TVirtualFFT* fft, const char* name, double& maxImRel)
 {
   const int n  = hD->GetNbinsX();
@@ -111,7 +111,7 @@ void make_C(const char* infile = "results/D_kT200_300.root",
 {
   if (n % 2 == 0) { cerr << "use an odd number of bins" << endl; return; }
 
-  // ---------------------------------------------------------- read pairs
+  // read pairs
   TFile* fin = TFile::Open(infile);
   TTree* t = fin ? (TTree*)fin->Get("pairs") : nullptr;
   if (!t) { cerr << "pair tree not found in " << infile << endl; return; }
@@ -129,7 +129,7 @@ void make_C(const char* infile = "results/D_kT200_300.root",
        << " fm (drho = " << drho << " fm)\n"
        << "q grid: dq = " << dq*1000 << " MeV/c, |q_i| <= " << (n - 1)/2*dq << " GeV/c" << endl;
 
-  // ---------------------------------------------------------- full C(q)
+  // full C(q)
   TH3D* hD = FillD(pairs, n, rhoMax, -1, "hD");
   const double inRange = hD->Integral(1, n, 1, n, 1, n);
   cout << "fraction of pairs inside the grid: " << inRange / pairs.size() << endl;
@@ -153,7 +153,7 @@ void make_C(const char* infile = "results/D_kT200_300.root",
   cout << "check: C(0) = " << hC->GetBinContent(c0, c0, c0)
        << ",  max |Im F| / F(0) = " << maxIm << endl;
 
-  // ---------------------------------------------------------- direct cross-checks
+  // direct cross-checks
   // F at a few grid points: (a) cosine sum over histogram bins, (b) over the pairs (unbinned)
   const int mList[][3] = {{1,0,0}, {0,3,0}, {0,0,5}, {2,-3,4}, {10,5,-7}, {48,0,0}, {0,0,48}};
   cout << "\n  q = (qo, qs, ql) [GeV/c]          C(FFT)     C(bin sum)  C(unbinned)" << endl;
@@ -177,7 +177,7 @@ void make_C(const char* infile = "results/D_kT200_300.root",
            1 + sumBins / inRange, 1 + sumPairs / nIn);
   }
 
-  // ---------------------------------------------------------- errors from the 6 hydro blocks
+  // errors from the 6 hydro blocks
   vector<double> s1(hC->GetNcells(), 0.0), s2(hC->GetNcells(), 0.0);
   for (int b = 0; b < N_BLOCKS; b++) {
     TH3D* hDb = FillD(pairs, n, rhoMax, b, "hDb");
@@ -197,8 +197,8 @@ void make_C(const char* infile = "results/D_kT200_300.root",
   }
   hC->SetBinError(c0, c0, c0, 0.0);   // C(0) = 2 by construction in every block
 
-  // ---------------------------------------------------------- cross-term check
-  // the fit function has no out-long term; then C(qo, 0, ql) = C(-qo, 0, ql)
+  // cross-term check
+  // the fit function has no out-long term. Then C(qo, 0, ql) = C(-qo, 0, ql)
   double sumPull2 = 0; int nPull = 0;
   const int mMax = int(0.1 / dq);
   for (int mo = 1; mo <= mMax; mo++)
@@ -212,7 +212,7 @@ void make_C(const char* infile = "results/D_kT200_300.root",
   cout << "\ncheck out-long cross term: <pull^2> of C(qo,0,ql) - C(-qo,0,ql) for |q| < 0.1 GeV/c = "
        << sumPull2 / nPull << " (" << nPull << " points; ~1 if no cross term)" << endl;
 
-  // ---------------------------------------------------------- output
+  // output
   TFile* fout = TFile::Open(outfile, "RECREATE");
   hC->Write();
   Slice(hC, 0, "C_out")->Write();

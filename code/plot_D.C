@@ -1,4 +1,4 @@
-// plot_D.C -- 1D views of the 3D pair-separation distribution D(rho).
+// plot_D.C: 1D views of the 3D pair-separation distribution D(rho).
 //
 // For each direction (out, side, long) two curves are drawn:
 //   * full projection: summed over all in-range bins of the other two axes

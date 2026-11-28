@@ -1,4 +1,4 @@
-// plot_C.C -- 1D slices of the 3D correlation function C(q) through q = 0:
+// plot_C.C: 1D slices of the 3D correlation function C(q) through q = 0:
 //   C(q_out, 0, 0), C(0, q_side, 0), C(0, 0, q_long)
 // Linear q axes, identical ranges on all pads. Error bars: spread of the
 // 6 hydro-event blocks / sqrt(6) (see make_C.C).

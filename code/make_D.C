@@ -1,7 +1,7 @@
-// make_D.C -- Step 3: build the 3D pair-separation distribution D(rho)
+// make_D.C: Step 3: build the 3D pair-separation distribution D(rho)
 // of same-event pi+pi+ pairs in the LCMS (Bertsch-Pratt out/side/long).
 //
-// Reading follows the group's tree_reader.C (SetBranchAddress, fixed arrays);
+// Reading follows the group's tree_reader.C (SetBranchAddress, fixed arrays).
 // added: ist and the freeze-out coordinates x, y, z, t.
 //
 // rho definition: Kincses, Nagy, Csanad, Commun. Phys. 8, 55 (2025), Eqs. 13-15.
@@ -23,7 +23,7 @@
 
 using namespace std;
 
-// ------------------------------------------------------------ settings
+// settings
 const int    npMax    = 84000;   // max particles per event (as in tree_reader.C)
 const int    PION_ID  = 120;     // EPOS code of pi+
 const double PT_MIN   = 0.15, PT_MAX = 1.0, ETA_MAX = 1.0;   // GeV/c, -
@@ -118,7 +118,7 @@ void make_D(const char* infile  = "data/z-gg2my59a-1.root",
   cout << "kT in [" << KT_MIN << ", " << KT_MAX << ") GeV/c, mT(centre) = " << mTc
        << " GeV, Q_LCMS cut < " << Q_MAX << " GeV/c" << endl;
 
-  // ---------------------------------------------------------- histograms
+  // histograms
   TFile* fout = TFile::Open(outfile, "RECREATE");
   TH3D* hD = new TH3D("hD", "D(#rho);#rho_{out} [fm];#rho_{side} [fm];#rho_{long} [fm]",
                       NBINS, -RHO_MAX, RHO_MAX, NBINS, -RHO_MAX, RHO_MAX, NBINS, -RHO_MAX, RHO_MAX);
@@ -140,7 +140,7 @@ void make_D(const char* infile  = "data/z-gg2my59a-1.root",
   tPairs->Branch("rlong", &tRlong, "rlong/D");
   tPairs->Branch("evt",   &tEvt,   "evt/I");
 
-  // ---------------------------------------------------------- loops
+  // loops
   long nKt = 0, nPairs = 0, nOutside = 0, nChecked = 0;
   double maxDev = 0, maxKlong = 0, maxQ0 = 0;
   vector<Particle> pions;
@@ -194,7 +194,7 @@ void make_D(const char* infile  = "data/z-gg2my59a-1.root",
     cout << "event " << iEvt << ": " << pions.size() << " pi+, pairs so far " << nPairs << endl;
   }
 
-  // ---------------------------------------------------------- summary
+  // summary
   cout << "\nPairs in kT bin:              " << nKt
        << "\nPairs after Q_LCMS cut:       " << nPairs
        << "\nPairs with |rho_i| >= " << RHO_MAX << " fm: " << nOutside

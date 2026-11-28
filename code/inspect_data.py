@@ -1,4 +1,4 @@
-"""Step 2: inspect the EPOS file before writing the pair analysis.
+"""Step 2. Inspect the EPOS file before writing the pair analysis.
 
 Prints: header info, per-event multiplicities, checks on the pi+ mass and the
 freeze-out coordinates, and the number of pi+pi+ pairs per kT bin (with and
@@ -26,7 +26,7 @@ ev = f["teposevent"].arrays(branches, library="np")
 n_events = len(ev["np"])
 print(f"\nEvents: {n_events},  max np = {ev['np'].max()} (reader array size 84000)")
 
-# ---------------------------------------------------------------- per event
+# per event
 kt_edges = np.arange(0.175, 0.7251, 0.05)
 pairs_all = np.zeros(len(kt_edges) - 1)
 pairs_qcut = np.zeros(len(kt_edges) - 1)

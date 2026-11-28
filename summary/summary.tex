@@ -41,11 +41,12 @@ Symmetrization & Each pair at $+\boldsymbol\rho$ and $-\boldsymbol\rho$, weight 
 \end{center}
 
 The pair separation is computed in the LCMS following Eqs.~13-15 of Ref.~\cite{levywalk}:
-\begin{gather*}
-\rho_\text{out} = r_x\cos\varphi+r_y\sin\varphi-\frac{k_T\,(K_0t-K_zr_z)}{K_0^2-K_z^2}, \\
-\rho_\text{side} = -r_x\sin\varphi+r_y\cos\varphi, \qquad
+\begin{equation}
+\rho_\text{out} = r_x\cos\varphi+r_y\sin\varphi-\frac{k_T\,(K_0t-K_zr_z)}{K_0^2-K_z^2},\quad
+\rho_\text{side} = -r_x\sin\varphi+r_y\cos\varphi,\quad
 \rho_\text{long} = \frac{K_0r_z-K_zt}{\sqrt{K_0^2-K_z^2}},
-\end{gather*}
+\label{eq:rho}
+\end{equation}
 where $K=(p_1+p_2)/2$ and $r=x_1-x_2=(t,\mathbf r)$ are taken in the lab frame, $k_T$ is the transverse part of $K$, and $\varphi$ is its azimuthal angle. In the LCMS this is $\boldsymbol\rho=\mathbf r'-\boldsymbol\beta't'$. It is the vector conjugate to $\mathbf q$ in the Bose-Einstein phase, because $q^0=\boldsymbol\beta\cdot\mathbf q$ gives $q\cdot x=-\mathbf q\cdot\boldsymbol\rho$. The formulas agree with an explicit \texttt{ROOT::Math} boost to $5\times10^{-15}$. After all cuts, 94\,508 pairs remain. For 37\% of them at least one component $|\rho_i|$ exceeds 100 fm. These pairs contain a pion from a long-lived weak decay ($K^0_S$, $\Lambda$, $K^\pm$) that happened centimeters to meters from the collision. They fall into the overflow bins and are therefore not part of $D$ in our normalization.
 
 \begin{center}
@@ -55,19 +56,21 @@ where $K=(p_1+p_2)/2$ and $r=x_1-x_2=(t,\mathbf r)$ are taken in the lab frame, 
 
 \sect{2\quad From $D(\boldsymbol\rho)$ to $C(\mathbf q)$ with FFT}
 Neglecting final-state interactions (plane waves), the correlation function is
-\[
+\begin{equation}
 C(\mathbf q)=1+\frac{\mathrm{Re}\,F[D](\mathbf q)}{F[D](0)},\qquad
 F[D](\mathbf q)=\sum_{\boldsymbol\rho}D(\boldsymbol\rho)\,e^{i\mathbf q\cdot\boldsymbol\rho/\hbar c}.
-\]
+\label{eq:C}
+\end{equation}
 As in \cite{arpasi,huang}, it is computed with FFTW \cite{fftw} (3D real-to-complex, ROOT \texttt{TVirtualFFT}), after a circular shift that puts $\rho=0$ at index 0.
 The $\rho$ range $L=200$ fm sets the momentum resolution, $\Delta q=2\pi\hbar c/L=6.2$ MeV/$c$, and the bin width $\Delta\rho$ sets the reach, $|q_i|\le\pi\hbar c/\Delta\rho=0.65$ GeV/$c$, the highest $q$ the grid can represent (the Nyquist limit of the discrete Fourier transform \cite{numrec}). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. For the systematics the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
 
 \sect{3\quad 3D Lévy fit}
 The 3D correlation function is fitted with
-\[
+\begin{equation}
 C(\mathbf q)=1+\lambda\exp\!\left(-\left[\frac{q_o^2R_o^2+q_s^2R_s^2+q_l^2R_l^2}{(\hbar c)^2}\right]^{\alpha/2}\right)
-\]
-by $\chi^2$ (Minuit2) on the independent half of the grid ($C(-\mathbf q)=C(\mathbf q)$), $0<|\mathbf q|<0.3$ GeV/$c$ (237\,384 points). Limits: $0\le\lambda\le2$, $0.2\le\alpha\le2$. The fit converges (status 0). The three slices are also fitted separately with the 1D form $1+\lambda e^{-|q_iR_i/\hbar c|^{\alpha}}$, which is exactly the slice of the 3D function.
+\label{eq:fit}
+\end{equation}
+by $\chi^2$ minimization (Minuit2), with $0\le\lambda\le2$ and $0.2\le\alpha\le2$. Since $C(-\mathbf q)=C(\mathbf q)$, only half of the grid is independent, and the fit uses its 237\,384 points with $0<|\mathbf q|<0.3$ GeV/$c$. Each slice is also fitted on its own with the one-dimensional version of this function, giving a separate $\lambda$, $R$ and $\alpha$ for every direction.
 
 \begin{center}
 \includegraphics[width=\textwidth]{../plots/C_fit.png}\\[-2pt]
@@ -84,7 +87,7 @@ by $\chi^2$ (Minuit2) on the independent half of the grid ($C(-\mathbf q)=C(\mat
 1D slice fits (out / side / long) & 1.01 / 0.99 / 1.16 & $8.28\pm0.10$ & $6.66\pm0.11$ & $10.89\pm0.35$ & 1.60 / 1.74 / 1.16 \\
 \bottomrule
 \end{tabular}\\[2pt]
-\parbox{0.97\textwidth}{\footnotesize Default fit: $\chi^2/\text{NDF}=1.76$. Systematic uncertainty = largest shift under uniform (rescaled) errors and the three alternative grids. Varying the fit range (0.2/0.4 GeV/$c$) changes nothing, because $C=1$ beyond $\approx0.12$ GeV/$c$.}
+\parbox{0.97\textwidth}{\footnotesize Systematic uncertainty = largest shift under uniform (rescaled) errors and the three alternative grids. Varying the fit range (0.2/0.4 GeV/$c$) changes nothing, because $C=1$ beyond $\approx0.12$ GeV/$c$.}
 \end{center}
 
 \textbf{Discussion.} The fitted $\alpha=1.37$ lies clearly between the Gaussian ($\alpha=2$) and the exponential/Cauchy ($\alpha=1$) case. Fixing $\alpha=2$ or $\alpha=1$ worsens $\chi^2$ by $3.7\times10^4$ and $2.5\times10^4$, respectively, so the freeze-out source is heavy-tailed, in line with the Lévy-walk picture of hadronic rescattering and decays. The separate 1D fits show that the tail depends on the direction. The long direction is the most heavy-tailed ($\alpha\approx1.2$), while side is the closest to Gaussian ($\alpha\approx1.7$). A single common $\alpha$ is therefore a compromise, which is visible in the pulls of Fig.~2 and in $\chi^2/\text{NDF}=1.76$. Through the $R$-$\alpha$ correlation, it also enlarges $R_\text{side}$ compared with the side slice alone.

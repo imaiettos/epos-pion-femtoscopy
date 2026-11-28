@@ -9,7 +9,7 @@
 | 5 3D + 1D Lévy fits, systematics | ✔ | `notes/step5_fit.md`, `plots/C_fit.png`, `results/fit_*.log` |
 | 6 summary + tools note | ✔ | `summary/summary.pdf` (2 pages; Sec. 4 = tools note) |
 | 7 README, run script | ✔ | `README.md`, `run_all.sh`, `.gitignore`, `data.sha256` |
-| repository | **open** | needs a public GitHub repo (no `gh` CLI here), then replace the placeholder link in `summary/summary.tex` (`\repourl`) and recompile |
+| repository | ✔ | https://github.com/imaiettos/epos-pion-femtoscopy |
 
 Before submitting (yours):
 - Fill in the "what I did / checked" column of `AI_USAGE.md`, and check that Sec. 4 of the summary describes your own checks honestly.

@@ -34,11 +34,11 @@ Symmetrisation & Each pair at $+\boldsymbol\rho$ and $-\boldsymbol\rho$, weight 
 \end{center}
 
 The pair separation is computed in the LCMS following Eqs.~13-15 of Commun.\ Phys.\ 8, 55:
-\begin{align*}
-\rho_\text{out}  &= r_x\cos\varphi+r_y\sin\varphi-\frac{k_T\,(K_0t-K_zr_z)}{K_0^2-K_z^2}, \\
-\rho_\text{side} &= -r_x\sin\varphi+r_y\cos\varphi, \\
-\rho_\text{long} &= \frac{K_0r_z-K_zt}{\sqrt{K_0^2-K_z^2}},
-\end{align*}
+\begin{gather*}
+\rho_\text{out} = r_x\cos\varphi+r_y\sin\varphi-\frac{k_T\,(K_0t-K_zr_z)}{K_0^2-K_z^2}, \\
+\rho_\text{side} = -r_x\sin\varphi+r_y\cos\varphi, \qquad
+\rho_\text{long} = \frac{K_0r_z-K_zt}{\sqrt{K_0^2-K_z^2}},
+\end{gather*}
 where $K=(p_1+p_2)/2$ and $r=x_1-x_2=(t,\mathbf r)$ are taken in the lab frame, $k_T=\sqrt{K_x^2+K_y^2}$ and $\cos\varphi=K_x/k_T$.
 In the LCMS this is $\boldsymbol\rho=\mathbf r'-\boldsymbol\beta't'$, which is the vector conjugate to $\mathbf q$ in the Bose-Einstein phase: since $q^0=\boldsymbol\beta\cdot\mathbf q$, the phase is $q\cdot x=-\mathbf q\cdot\boldsymbol\rho$. The formulas agree with an explicit \texttt{ROOT::Math} boost to $5\times10^{-15}$.
 

@@ -50,13 +50,7 @@ This is $\boldsymbol\rho=\mathbf r'-\boldsymbol\beta' t'$ in the LCMS, the vecto
 
 \sect{2\quad From $D(\boldsymbol\rho)$ to $C(\mathbf q)$ with FFT}
 No final-state interactions, plane waves: $C(\mathbf q)=1+\mathrm{Re}\,F[D](\mathbf q)/F[D](0)$ with $F[D](\mathbf q)=\sum_{\boldsymbol\rho}D(\boldsymbol\rho)\,e^{i\mathbf q\cdot\boldsymbol\rho/\hbar c}$. This is computed with FFTW (3D real-to-complex, ROOT \texttt{TVirtualFFT}), after a circular shift that puts $\rho=0$ at index 0.
-\begin{itemize}
-\item \textbf{Grid and q range.} The $\rho$ range sets the resolution $\Delta q=2\pi\hbar c/200\,\text{fm}=6.2$ MeV/$c$. The bin width sets the reach $|q_i|\le0.65$ GeV/$c$ (Nyquist).
-\item \textbf{Normalisation.} $F[D](0)$ is the in-range sum, so $C(0)=2$ exactly and $\lambda\simeq1$ is expected.
-\item \textbf{Checks.} $|\mathrm{Im}F|/F(0)\sim10^{-16}$. FFT equals the explicit cosine sum over bins. Unbinned sum over pairs agrees to $<10^{-3}$. No out-long cross term ($C(q_o,0,q_l)=C(-q_o,0,q_l)$ within errors).
-\item \textbf{Grid variants.} 111/311 bins and $\pm150$ fm ($\Delta q=4.1$ MeV/$c$), used for systematics.
-\item \textbf{Errors.} Standard deviation of $C$ over the 6 independent hydro events, divided by $\sqrt6$.
-\end{itemize}
+The $\rho$ range of the grid sets the momentum resolution, $\Delta q=2\pi\hbar c/200\,\text{fm}=6.2$ MeV/$c$, and the bin width sets the reach, $|q_i|\le0.65$ GeV/$c$ (Nyquist limit). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. For the systematics the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
 
 \sect{3\quad 3D Lévy fit}
 $C(\mathbf q)=1+\lambda\exp\!\big(-\big[(q_o^2R_o^2+q_s^2R_s^2+q_l^2R_l^2)/(\hbar c)^2\big]^{\alpha/2}\big)$ is fitted by $\chi^2$ (Minuit2) on the independent half of the grid ($C(-\mathbf q)=C(\mathbf q)$), $0<|\mathbf q|<0.3$ GeV/$c$ (237\,384 points). Limits: $0\le\lambda\le2$, $0.2\le\alpha\le2$. The fit converges (status 0). The three slices are also fitted separately with the 1D form $1+\lambda e^{-|q_iR_i/\hbar c|^{\alpha}}$, which is exactly the slice of the 3D function.
@@ -79,13 +73,9 @@ $C(\mathbf q)=1+\lambda\exp\!\big(-\big[(q_o^2R_o^2+q_s^2R_s^2+q_l^2R_l^2)/(\hba
 \parbox{0.97\textwidth}{\footnotesize Default fit: $\chi^2/\text{NDF}=1.76$. Systematic uncertainty = largest shift under uniform (rescaled) errors and the three alternative grids. Varying the fit range (0.2/0.4 GeV/$c$) changes nothing, because $C=1$ beyond $\approx0.12$ GeV/$c$.}
 \end{center}
 
-\textbf{Discussion.}
-\begin{itemize}
-\item \textbf{$\alpha$.} $\alpha=1.37$ lies clearly between the Gaussian ($\alpha=2$) and the exponential/Cauchy ($\alpha=1$) case. Fixing $\alpha=2$ or $\alpha=1$ worsens $\chi^2$ by $3.7\times10^4$ and $2.5\times10^4$, respectively. The freeze-out source is heavy-tailed, in line with the Lévy-walk picture of hadronic rescattering and decays.
-\item \textbf{Direction dependence.} The 1D fits show that the tail is direction dependent: the long direction is the most heavy-tailed ($\alpha\approx1.2$), side the closest to Gaussian ($\alpha\approx1.7$). A single common $\alpha$ is therefore a compromise (pulls in Fig.~2, $\chi^2/\text{NDF}=1.76$). Through the $R$-$\alpha$ correlation, the compromise also enlarges $R_\text{side}$ compared with the side slice alone.
-\item \textbf{$\lambda$.} $\lambda\approx1.1$ instead of exactly 1 is a shape effect in the first $q$ bins: finer $\Delta q$ gives 1.06, and the out/side slices give 1.01/0.99. Had the 37\% of halo pairs been kept in the normalisation (as in the cited papers), the intercept would scale down by the in-range fraction 0.63, giving the usual core-halo $\lambda<1$.
-\item \textbf{Radii.} $R_\text{long}>R_\text{out}>R_\text{side}$ with $R_\text{out}/R_\text{side}\approx1.07$, as expected from a finite emission duration entering $\rho_\text{out}$ through the time term.
-\end{itemize}
+\textbf{Discussion.} The fitted $\alpha=1.37$ lies clearly between the Gaussian ($\alpha=2$) and the exponential/Cauchy ($\alpha=1$) case. Fixing $\alpha=2$ or $\alpha=1$ worsens $\chi^2$ by $3.7\times10^4$ and $2.5\times10^4$, respectively, so the freeze-out source is heavy-tailed, in line with the Lévy-walk picture of hadronic rescattering and decays. The separate 1D fits show that the tail depends on the direction. The long direction is the most heavy-tailed ($\alpha\approx1.2$), while side is the closest to Gaussian ($\alpha\approx1.7$). A single common $\alpha$ is therefore a compromise, which is visible in the pulls of Fig.~2 and in $\chi^2/\text{NDF}=1.76$. Through the $R$-$\alpha$ correlation, it also enlarges $R_\text{side}$ compared with the side slice alone.
+
+The intercept $\lambda\approx1.1$ instead of exactly 1 is a shape effect in the first $q$ bins. A finer $\Delta q$ gives 1.06, and the out and side slices give 1.01 and 0.99. Had the 37\% of halo pairs been kept in the normalisation, as in the cited papers, the intercept would scale down by the in-range fraction 0.63, giving the usual core-halo $\lambda<1$. Finally, $R_\text{long}>R_\text{out}>R_\text{side}$ with $R_\text{out}/R_\text{side}\approx1.07$, as expected from a finite emission duration entering $\rho_\text{out}$ through the time term.
 
 \sect{4\quad Tools used}
 ROOT 6.30 (TTree reading as in the provided \texttt{tree\_reader.C}, TH3D, FFTW via \texttt{TVirtualFFT}, Minuit2, GenVector for the boost cross-check), Python/uproot for a first data inspection, conda on macOS, \LaTeX\ for this summary.

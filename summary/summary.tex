@@ -7,6 +7,10 @@
 \usepackage[hidelinks]{hyperref}
 \setlist{nosep,leftmargin=1.2em}
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\makeatletter
+\g@addto@macro\normalsize{\setlength\abovedisplayskip{3pt}\setlength\belowdisplayskip{3pt}%
+  \setlength\abovedisplayshortskip{1pt}\setlength\belowdisplayshortskip{2pt}}
+\makeatother
 \newcommand{\sect}[1]{\par\vspace{4pt}{\large\bfseries #1}\par\vspace{1pt}}
 \newcommand{\repourl}{\url{https://github.com/imaiettos/epos-pion-femtoscopy}}
 
@@ -59,7 +63,11 @@ As in \cite{arpasi,huang}, it is computed with FFTW \cite{fftw} (3D real-to-comp
 The $\rho$ range $L=200$ fm sets the momentum resolution, $\Delta q=2\pi\hbar c/L=6.2$ MeV/$c$, and the bin width $\Delta\rho$ sets the reach, $|q_i|\le\pi\hbar c/\Delta\rho=0.65$ GeV/$c$, the highest $q$ the grid can represent (the Nyquist limit of the discrete Fourier transform \cite{numrec}). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. For the systematics the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
 
 \sect{3\quad 3D Lévy fit}
-$C(\mathbf q)=1+\lambda\exp\!\big(-\big[(q_o^2R_o^2+q_s^2R_s^2+q_l^2R_l^2)/(\hbar c)^2\big]^{\alpha/2}\big)$ is fitted by $\chi^2$ (Minuit2) on the independent half of the grid ($C(-\mathbf q)=C(\mathbf q)$), $0<|\mathbf q|<0.3$ GeV/$c$ (237\,384 points). Limits: $0\le\lambda\le2$, $0.2\le\alpha\le2$. The fit converges (status 0). The three slices are also fitted separately with the 1D form $1+\lambda e^{-|q_iR_i/\hbar c|^{\alpha}}$, which is exactly the slice of the 3D function.
+The 3D correlation function is fitted with
+\[
+C(\mathbf q)=1+\lambda\exp\!\left(-\left[\frac{q_o^2R_o^2+q_s^2R_s^2+q_l^2R_l^2}{(\hbar c)^2}\right]^{\alpha/2}\right)
+\]
+by $\chi^2$ (Minuit2) on the independent half of the grid ($C(-\mathbf q)=C(\mathbf q)$), $0<|\mathbf q|<0.3$ GeV/$c$ (237\,384 points). Limits: $0\le\lambda\le2$, $0.2\le\alpha\le2$. The fit converges (status 0). The three slices are also fitted separately with the 1D form $1+\lambda e^{-|q_iR_i/\hbar c|^{\alpha}}$, which is exactly the slice of the 3D function.
 
 \begin{center}
 \includegraphics[width=\textwidth]{../plots/C_fit.png}\\[-2pt]

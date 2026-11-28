@@ -4,7 +4,7 @@ Short analysis task (ELTE femtoscopy group). Input: the pre-generated EPOS datas
 
 Steps:
 - 3D pair-separation distribution D(ρ) of same-event π⁺π⁺ pairs in the LCMS, built from the EPOS freeze-out coordinates;
-- 3D FFT to the correlation function C(q) = 1 + F[D](q)/F[D](0), no final-state interactions;
+- 3D FFT to the correlation function `C(q) = 1 + F[D](q) / F[D](0)`, no final-state interactions;
 - 3D Lévy fit C(q) = 1 + λ exp(−|q_o²R_o² + q_s²R_s² + q_l²R_l²|^{α/2}).
 
 **Summary (2 pages): [`summary/summary.pdf`](summary/summary.pdf)**

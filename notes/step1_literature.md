@@ -34,7 +34,7 @@ k_T = √(K_x²+K_y²), cos φ = K_x/k_T, sin φ = K_y/k_T.
 3. **Why ρ = r − β t:** for identical on-shell particles q·K = 0 ⇒ q_0 = β·q, so the plane-wave phase is
    q·x = q_0 t − **q**·**r** = −**q**·(**r** − **β** t) = −**q**·**ρ**.
    So ρ is exactly the 3-vector that is conjugate to the 3-momentum q in the Bose-Einstein phase: C(q) = 1 + ∫D(ρ) cos(q·ρ/ħc) d³ρ is exact (plane waves, no FSI). Only "out" gets a time term in the LCMS because β points along out there. In the lab ρ_long also carries one, and that time term survives in Eq. 15.
-4. The overall normalisation of K cancels in all formulas (average or sum both work). Units: t in fm/c, so everything comes out in fm.
+4. The overall normalization of K cancels in all formulas (average or sum both work). Units: t in fm/c, so everything comes out in fm.
 
 ## 2. q_LCMS pair cut when filling D(ρ)
 
@@ -42,7 +42,7 @@ k_T = √(K_x²+K_y²), cos φ = K_x/k_T, sin φ = K_y/k_T.
 |---|---|---|
 | 2511.01808 (Ref. 12) | Q_LCMS < √(A·m_T), A = 0.15 GeV | 0.05 / 0.25 GeV |
 | 2611.00996 | same, "as in Ref. [11,12]" | 0.05 / 0.25 GeV. This cut had the **largest** systematic effect |
-| 2611.08069 | Q_LCMS < √(150 MeV/c · m_T) | none (m_T at kT-bin centre) |
+| 2611.08069 | Q_LCMS < √(150 MeV/c · m_T) | none (m_T at kT-bin center) |
 | 2610.16786 (UrQMD) | q_LCMS < √(m_T · 150 MeV) | 100 / 200 MeV |
 | 2610.18257 | not stated (refers to PLB 876 (2026) 140423) | |
 
@@ -61,22 +61,22 @@ Example: kT = 0.45 GeV/c gives m_T = 0.471 GeV and Q_LCMS < 0.266 GeV/c.
 - kT bins 50 MeV/c wide, from 0.175 up to 0.575 (2611.08069) or 0.725 GeV/c (2511.01808).
 - Original samples: 30k (0-10%) or 300k (0-60%) EPOS Au+Au events at 200 GeV. Our file is probably much smaller. Check this in step 2, then pick the kT bin.
 
-## 4. D(ρ) histogram, FFT, normalisation, symmetrisation
+## 4. D(ρ) histogram, FFT, normalization, symmetrization
 
 | | 2611.00996 | 2611.08069 |
 |---|---|---|
 | range per axis | [−100, 100] fm | [−150.5, 150.5] fm |
 | bins per axis | **211** (default, 111/311 as syst.) | 301 (Δρ = 1 fm) |
 | Δq = 2πħc/(NΔρ) | 6.2 MeV/c | 4.12 MeV/c |
-| normalisation | total integral **incl. under/overflow** | unit integral |
-| symmetrisation | not stated | random sign ±ρ per pair |
+| normalization | total integral **incl. under/overflow** | unit integral |
+| symmetrization | not stated | random sign ±ρ per pair |
 | FFT | Eq. 4, DFT on N³ grid | FFTW3 |
 | fit range | sphere, |q| < q_max = 0.3 GeV/c (0.2/0.4 syst.) | cube 0 < q_i < 150 MeV/c |
 | errors on C(q) | uniform, rescaled to χ²/NDF = 1 | χ² |
 
 ħc = 0.197327 GeV·fm. The Nyquist limit is q_max = πħc/Δρ (≈ 0.65 GeV/c for 211 bins over 200 fm).
 
-**Odd N**: this puts ρ = 0 at a bin centre, so the grid is symmetric around 0 and the DFT of a symmetric D is real.
+**Odd N**: this puts ρ = 0 at a bin center, so the grid is symmetric around 0 and the DFT of a symmetric D is real.
 
 **Range vs resolution trade-off (key for step 4):**
 - The ρ range L sets the q resolution: Δq = 2πħc/L.
@@ -84,7 +84,7 @@ Example: kT = 0.45 GeV/c gives m_T = 0.471 GeV and Q_LCMS < 0.266 GeV/c.
 - If the range is too short, the Lévy tail is cut, and the peak at q ≲ 2πħc/L is not resolved.
 - If the bins are too coarse, the peak (q ~ ħc/R ~ 30-40 MeV/c) is fine, but large-q structure folds back (aliasing).
 
-**Normalisation subtlety to discuss.** 2611.00996 divides by the total *including overflow*, so F[D](0) < 1, C(0) < 2, and λ measures the fraction of pairs inside ±100 fm (Lévy tails!). The task asks for C = 1 + F[D](q)/F[D](0) instead. That gives C(0) = 2 exactly by construction, so λ ≈ 1 is the expected "ideal" result. The deviation of the fitted λ from 1 then comes only from the shape (the Lévy form not describing the peak's very first bins), not from lost tail pairs. I will state this choice explicitly.
+**Normalization subtlety to discuss.** 2611.00996 divides by the total *including overflow*, so F[D](0) < 1, C(0) < 2, and λ measures the fraction of pairs inside ±100 fm (Lévy tails!). The task asks for C = 1 + F[D](q)/F[D](0) instead. That gives C(0) = 2 exactly by construction, so λ ≈ 1 is the expected "ideal" result. The deviation of the fitted λ from 1 then comes only from the shape (the Lévy form not describing the peak's very first bins), not from lost tail pairs. I will state this choice explicitly.
 
 ## 5. Fit function
 C(q) = 1 + λ exp(−|q_o²R_o² + q_s²R_s² + q_l²R_l²|^{α/2} / (ħc)^α), with 5 parameters (λ, R_o, R_s, R_l, α), 0 < α ≤ 2.
@@ -94,7 +94,7 @@ This corresponds to a 3D Lévy pair source with scales R (the single-particle L�
 ## Proposed choices (to confirm with me before coding)
 1. π⁺π⁺ (id 120, ist 0), 0.15 < pT < 1.0 GeV/c, |η| < 1. Energy E = √(m² + p²) from the `e` (mass) branch.
 2. One kT bin: choose after step 2 (statistics). Default candidate 0.175-0.375 GeV/c (wider bin if the file is small), or a standard 50 MeV bin if there are enough pairs.
-3. Q_LCMS < √(0.15 GeV · m_T), with m_T at the kT-bin centre (as in 2611.08069).
+3. Q_LCMS < √(0.15 GeV · m_T), with m_T at the kT-bin center (as in 2611.08069).
 4. D(ρ): TH3 with 211 bins over [−100, 100] fm per axis (as in 2611.00996). Fill **both** +ρ and −ρ with weight ½. Exactly symmetric, unlike the random sign, which adds noise. The imaginary part of the FFT then vanishes, which is a free check.
-5. FFT with FFTW (via ROOT TVirtualFFT if the build has it). Centre the grid. C = 1 + Re F[D](q)/F[D](0). Check C(0) = 2 and Im ≈ 0.
+5. FFT with FFTW (via ROOT TVirtualFFT if the build has it). Center the grid. C = 1 + Re F[D](q)/F[D](0). Check C(0) = 2 and Im ≈ 0.
 6. Fit within a sphere |q| < 0.3 GeV/c (vary 0.2/0.4), uniform errors rescaled to χ²/NDF = 1. λ is bounded at ≥ 0 and α in (0, 2].

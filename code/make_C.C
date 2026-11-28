@@ -6,7 +6,7 @@
 //
 // D(rho) is rebuilt from the pair tree written by make_D.C, so the grid
 // (number of bins N, range +-RHO_MAX) can be varied without redoing the pair
-// loop. With N odd, rho = 0 is a bin centre and the q grid is
+// loop. With N odd, rho = 0 is a bin center and the q grid is
 //   q_m = m * dq,  m = -(N-1)/2 ... (N-1)/2,  dq = 2 pi hbar c / (2 RHO_MAX).
 //
 // Errors: the 30 events are 6 hydro events x 5 freeze-out samples. C(q) is

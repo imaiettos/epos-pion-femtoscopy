@@ -28,9 +28,9 @@ const int    npMax    = 84000;   // max particles per event (as in tree_reader.C
 const int    PION_ID  = 120;     // EPOS code of pi+
 const double PT_MIN   = 0.15, PT_MAX = 1.0, ETA_MAX = 1.0;   // GeV/c, -
 const double KT_MIN   = 0.20, KT_MAX = 0.30;                 // GeV/c
-const double M_PION   = 0.13957;                             // GeV, only for mT of the bin centre
+const double M_PION   = 0.13957;                             // GeV, only for mT of the bin center
 const double A_QCUT   = 0.15;                                // GeV
-const int    NBINS    = 211;     // odd -> rho = 0 is a bin centre
+const int    NBINS    = 211;     // odd -> rho = 0 is a bin center
 const double RHO_MAX  = 100.0;   // fm, histogram range [-RHO_MAX, RHO_MAX] per axis
 
 struct Particle { double E, px, py, pz, t, x, y, z; };
@@ -115,7 +115,7 @@ void make_D(const char* infile  = "data/z-gg2my59a-1.root",
   const double kTc   = 0.5*(KT_MIN + KT_MAX);
   const double mTc   = sqrt(kTc*kTc + M_PION*M_PION);
   const double Q_MAX = sqrt(A_QCUT * mTc);
-  cout << "kT in [" << KT_MIN << ", " << KT_MAX << ") GeV/c, mT(centre) = " << mTc
+  cout << "kT in [" << KT_MIN << ", " << KT_MAX << ") GeV/c, mT(center) = " << mTc
        << " GeV, Q_LCMS cut < " << Q_MAX << " GeV/c" << endl;
 
   // histograms

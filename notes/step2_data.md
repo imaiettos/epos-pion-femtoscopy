@@ -33,8 +33,8 @@ Script: `code/inspect_data.py`. Full output: `notes/step2_inspect_output.txt`.
 
 These are pions from weak decays (K⁰_S at cτ ≈ 2.7 cm, Λ at 7.9 cm, K± at 3.7 m, …), which EPOS lets decay with their real lifetimes.
 - They sit at |ρ| ≫ 100 fm, so the pairs they form fall outside any reasonable ρ grid, into the over/underflow bins.
-- Under the task's normalisation, C = 1 + F[D](q)/F[D](0) with F[D](0) = the in-range sum, these pairs drop out, and C(0) = 2, λ ≈ 1.
-- Under the papers' normalisation (total including overflow), they would give λ < 1: roughly (1 − 0.18)² ≈ 0.67 for the pair fraction where both pions are "core". This is the core-halo picture.
+- Under the task's normalization, C = 1 + F[D](q)/F[D](0) with F[D](0) = the in-range sum, these pairs drop out, and C(0) = 2, λ ≈ 1.
+- Under the papers' normalization (total including overflow), they would give λ < 1: roughly (1 − 0.18)² ≈ 0.67 for the pair fraction where both pions are "core". This is the core-halo picture.
 - **To report:** how many pairs land in overflow. It is the natural cross-check that relates our λ ≈ 1 to the λ < 1 of the papers.
 
 ## Pair statistics (π⁺π⁺ in acceptance, i < j, 30 events summed)

@@ -8,7 +8,7 @@
 //
 // Fit points: only the independent half of the q grid (C(-q) = C(q) by
 // construction), q = 0 excluded (C(0) = 2 exactly), |q| < qMax (sphere).
-// Chi^2 minimisation with Minuit2. Limits: 0 <= lambda <= 2, 0.2 <= alpha <= 2.
+// Chi^2 minimization with Minuit2. Limits: 0 <= lambda <= 2, 0.2 <= alpha <= 2.
 //
 // errMode 0: errors from the 6 hydro blocks (make_C.C)
 // errMode 1: uniform errors, then parameter errors scaled to chi2/NDF = 1 (as arXiv:2611.00996)

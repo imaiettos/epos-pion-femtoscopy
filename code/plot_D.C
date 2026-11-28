@@ -71,7 +71,7 @@ void plot_D(const char* infile = "results/D_kT200_300.root",
   TCanvas* c = new TCanvas("c", "D slices", 1650, 560);
   c->cd();
   TLatex hdr; hdr.SetNDC(); hdr.SetTextFont(FONT); hdr.SetTextSize(FS + 1); hdr.SetTextAlign(22);
-  hdr.DrawLatex(0.5, 0.955, "#pi^{+}#pi^{+}, 0.20 < k_{T} < 0.30 GeV/c,  Q_{LCMS} < 0.207 GeV/c,  each curve normalised to unit area");
+  hdr.DrawLatex(0.5, 0.955, "#pi^{+}#pi^{+}, 0.20 < k_{T} < 0.30 GeV/c,  Q_{LCMS} < 0.207 GeV/c,  each curve normalized to unit area");
 
   for (int i = 0; i < 3; i++) {
     c->cd();

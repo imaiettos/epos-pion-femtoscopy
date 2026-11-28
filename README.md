@@ -27,7 +27,7 @@ Steps:
 | pairs | same event, 0.20 ≤ k_T < 0.30 GeV/c, Q_LCMS < √(0.15 GeV · m_T) = 0.207 GeV/c |
 | frame | LCMS with out/side/long axes, ρ from Kincses, Nagy, Csanád, Commun. Phys. 8, 55 (2025), Eqs. 13-15 (time term included) |
 | D(ρ) | TH3D, 211³ bins over ±100 fm, each pair filled at ±ρ with weight ½ (exactly symmetric) |
-| FFT | FFTW 3D real-to-complex via ROOT `TVirtualFFT`, centred grid, Δq = 6.2 MeV/c, \|q_i\| ≤ 0.65 GeV/c |
+| FFT | FFTW 3D real-to-complex via ROOT `TVirtualFFT`, centered grid, Δq = 6.2 MeV/c, \|q_i\| ≤ 0.65 GeV/c |
 | errors | spread of C(q) over the 6 independent hydro events in the file (30 events = 6 × 5 freeze-out samples) |
 | fit | χ² (Minuit2) on the independent half of the grid, 0 < \|q\| < 0.3 GeV/c, 0 ≤ λ ≤ 2, 0.2 ≤ α ≤ 2 |
 

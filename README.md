@@ -7,7 +7,7 @@ Steps:
 - 3D FFT to the correlation function `C(q) = 1 + F[D](q) / F[D](0)`, no final-state interactions.
 - 3D Lévy fit C(q) = 1 + λ exp(−|q_o²R_o² + q_s²R_s² + q_l²R_l²|^{α/2}).
 
-**Summary (2 pages): [`summary/summary.pdf`](summary/summary.pdf)**
+**Summary (2 pages + 1 page of references): [`summary/summary.pdf`](summary/summary.pdf)**
 
 ## Result (EPOS Au+Au 200 GeV, 0-5%, 0.20 < k_T < 0.30 GeV/c)
 | λ | R_out [fm] | R_side [fm] | R_long [fm] | α |

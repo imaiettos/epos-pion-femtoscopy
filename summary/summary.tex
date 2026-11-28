@@ -29,14 +29,14 @@ Particles & $\pi^+$ (\texttt{id==120}, \texttt{ist==0}), $E=\sqrt{m^2+p^2}$ & Id
 Acceptance & $0.15<p_T<1.0$ GeV/$c$, $|\eta|<1$ & STAR/PHENIX-like cuts, as in the group's EPOS studies. \\ \hdashline
 Pair $k_T$ & $0.20\le k_T<0.30$ GeV/$c$ & Two standard 50 MeV bins merged for the best pair statistics. \\ \hdashline
 Frame & LCMS, Bertsch-Pratt (out, side, long) & $K_\text{long}=0$. The source is much more spherical than in the PCMS. \\ \hdashline
-Pair cut & $Q_\text{LCMS}<\sqrt{0.15\,\text{GeV}\cdot m_T}=0.207$ GeV/$c$ & Keeps the femtoscopic region, as in arXiv:2611.00996, 2611.08069 and 2610.16786 (originally arXiv:2511.01808). Wide-angle pairs come from other homogeneity regions. \\ \hdashline
-$D(\boldsymbol\rho)$ grid & $211^3$ bins over $\pm100$ fm ($\Delta\rho=0.95$ fm) & As in arXiv:2611.00996. Odd $N$ puts $\rho=0$ at a bin center. \\ \hdashline
+Pair cut & $Q_\text{LCMS}<\sqrt{0.15\,\text{GeV}\cdot m_T}=0.207$ GeV/$c$ & Keeps the femtoscopic region, as in \cite{arpasi,szilagyi,porfy}, originally \cite{kincses3d}. Wide-angle pairs come from other homogeneity regions. \\ \hdashline
+$D(\boldsymbol\rho)$ grid & $211^3$ bins over $\pm100$ fm ($\Delta\rho=0.95$ fm) & As in \cite{arpasi}. Odd $N$ puts $\rho=0$ at a bin center. \\ \hdashline
 Symmetrization & Each pair at $+\boldsymbol\rho$ and $-\boldsymbol\rho$, weight $\tfrac12$ & $D(\boldsymbol\rho)=D(-\boldsymbol\rho)$ holds exactly, so the FFT is real. \\
 \arrayrulecolor{black}\bottomrule
 \end{tabularx}
 \end{center}
 
-The pair separation is computed in the LCMS following Eqs.~13-15 of Commun.\ Phys.\ 8, 55:
+The pair separation is computed in the LCMS following Eqs.~13-15 of Ref.~\cite{levywalk}:
 \begin{gather*}
 \rho_\text{out} = r_x\cos\varphi+r_y\sin\varphi-\frac{k_T\,(K_0t-K_zr_z)}{K_0^2-K_z^2}, \\
 \rho_\text{side} = -r_x\sin\varphi+r_y\cos\varphi, \qquad
@@ -55,8 +55,8 @@ Neglecting final-state interactions (plane waves), the correlation function is
 C(\mathbf q)=1+\frac{\mathrm{Re}\,F[D](\mathbf q)}{F[D](0)},\qquad
 F[D](\mathbf q)=\sum_{\boldsymbol\rho}D(\boldsymbol\rho)\,e^{i\mathbf q\cdot\boldsymbol\rho/\hbar c}.
 \]
-It is computed with FFTW (3D real-to-complex, ROOT \texttt{TVirtualFFT}), after a circular shift that puts $\rho=0$ at index 0.
-The $\rho$ range $L=200$ fm sets the momentum resolution, $\Delta q=2\pi\hbar c/L=6.2$ MeV/$c$, and the bin width $\Delta\rho$ sets the reach, $|q_i|\le\pi\hbar c/\Delta\rho=0.65$ GeV/$c$, the highest $q$ the grid can represent (the Nyquist limit of the discrete Fourier transform, see Press et al., \emph{Numerical Recipes}, 3rd ed., Sec.~12.1). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. For the systematics the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
+As in \cite{arpasi,huang}, it is computed with FFTW \cite{fftw} (3D real-to-complex, ROOT \texttt{TVirtualFFT}), after a circular shift that puts $\rho=0$ at index 0.
+The $\rho$ range $L=200$ fm sets the momentum resolution, $\Delta q=2\pi\hbar c/L=6.2$ MeV/$c$, and the bin width $\Delta\rho$ sets the reach, $|q_i|\le\pi\hbar c/\Delta\rho=0.65$ GeV/$c$, the highest $q$ the grid can represent (the Nyquist limit of the discrete Fourier transform \cite{numrec}). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. For the systematics the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
 
 \sect{3\quad 3D Lévy fit}
 $C(\mathbf q)=1+\lambda\exp\!\big(-\big[(q_o^2R_o^2+q_s^2R_s^2+q_l^2R_l^2)/(\hbar c)^2\big]^{\alpha/2}\big)$ is fitted by $\chi^2$ (Minuit2) on the independent half of the grid ($C(-\mathbf q)=C(\mathbf q)$), $0<|\mathbf q|<0.3$ GeV/$c$ (237\,384 points). Limits: $0\le\lambda\le2$, $0.2\le\alpha\le2$. The fit converges (status 0). The three slices are also fitted separately with the 1D form $1+\lambda e^{-|q_iR_i/\hbar c|^{\alpha}}$, which is exactly the slice of the 3D function.
@@ -84,6 +84,19 @@ $C(\mathbf q)=1+\lambda\exp\!\big(-\big[(q_o^2R_o^2+q_s^2R_s^2+q_l^2R_l^2)/(\hba
 The intercept $\lambda\approx1.1$ instead of exactly 1 is a shape effect in the first $q$ bins. A finer $\Delta q$ gives 1.06, and the out and side slices give 1.01 and 0.99. Had the 37\% of halo pairs been kept in the normalization, as in the cited papers, the intercept would scale down by the in-range fraction 0.63, giving the usual core-halo $\lambda<1$. Finally, $R_\text{long}>R_\text{out}>R_\text{side}$ with $R_\text{out}/R_\text{side}\approx1.07$, as expected from a finite emission duration entering $\rho_\text{out}$ through the time term.
 
 \sect{4\quad Tools used}
-ROOT 6.30 (TTree reading as in the provided \texttt{tree\_reader.C}, TH3D, FFTW via \texttt{TVirtualFFT}, Minuit2, GenVector for the boost cross-check), Python/uproot for a first data inspection, conda on macOS, \LaTeX\ for this summary.
+ROOT 6.30 \cite{root} (TTree reading as in the provided \texttt{tree\_reader.C}, TH3D, FFTW via \texttt{TVirtualFFT}, Minuit2, GenVector for the boost cross-check), Python/uproot for a first data inspection, conda on macOS, \LaTeX\ for this summary.
 \textbf{AI:} I used Claude Code (Anthropic, Claude Opus 5.5) as an interactive assistant, step by step. It located and summarized the relevant Methods of the cited papers, drafted the ROOT macros and the plotting code (including debugging of macOS name clashes and shell quoting), proposed the cross-checks (boost vs.\ closed form, FFT vs.\ direct sums, block errors) and drafted this text. I made and checked every physics and analysis choice (cuts, frame, $q$ cut, binning, normalization, fit set-up) before implementing it. A step-by-step log of what the AI did is in \texttt{AI\_USAGE.md} in the repository.
+
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{arpasi} E.~Árpási, L.~Kovács, D.~Kincses, M.~Csanád, \emph{Source shapes in coordinate and momentum space in $\sqrt{s_{NN}}=200$ GeV Au+Au collisions}, arXiv:2611.00996.
+\bibitem{szilagyi} M.~Szilágyi, M.~Csanád, D.~Kincses, \emph{Comparison of methods for extracting three-dimensional Lévy source parameters in $\sqrt{s_{NN}}=200$ GeV Au+Au collisions with EPOS3}, arXiv:2611.08069.
+\bibitem{porfy} B.~Pórfy, Z.~M.~Rácz, \emph{Two-pion source analysis in small to large systems at SPS energies}, arXiv:2610.16786.
+\bibitem{kincses3d} D.~Kincses, E.~Árpási, L.~Kovács, M.~Nagy, M.~Csanád, \emph{Three-dimensional sizes and shapes of pion emission in heavy-ion collisions}, Eur.\ Phys.\ J.\ C \textbf{86}, 333 (2026), arXiv:2511.01808.
+\bibitem{levywalk} D.~Kincses, M.~I.~Nagy, M.~Csanád, \emph{Lévy walk of pions in heavy-ion collisions}, Commun.\ Phys.\ \textbf{8}, 55 (2025), arXiv:2409.10373.
+\bibitem{huang} Y.~Huang, M.~Csanád, \emph{Femtoscopic parameters of pion emission sources in EPOS4 Au+Au collisions from 7.7 to 200 GeV}, arXiv:2610.18257.
+\bibitem{fftw} M.~Frigo, S.~G.~Johnson, \emph{The design and implementation of FFTW3}, Proc.\ IEEE \textbf{93}, 216 (2005).
+\bibitem{numrec} W.~H.~Press, S.~A.~Teukolsky, W.~T.~Vetterling, B.~P.~Flannery, \emph{Numerical Recipes}, 3rd ed., Cambridge University Press (2007), Sec.~12.1.
+\bibitem{root} R.~Brun, F.~Rademakers, \emph{ROOT: an object oriented data analysis framework}, Nucl.\ Instrum.\ Meth.\ A \textbf{389}, 81 (1997).
+\end{thebibliography}
 \end{document}

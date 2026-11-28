@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=1.4cm,top=1.2cm,bottom=1.3cm]{geometry}
-\usepackage{graphicx,booktabs,amsmath,siunitx,xcolor,enumitem}
+\usepackage{graphicx,booktabs,array,tabularx,amsmath,siunitx,xcolor,enumitem}
 \usepackage[hidelinks]{hyperref}
 \setlist{nosep,leftmargin=1.2em}
 \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
@@ -18,18 +18,19 @@ Isabela Maietto Silverio, ELTE femtoscopy postdoc selection task. Code: \repourl
 Input: the pre-generated EPOS Au+Au $\sqrt{s_{NN}}=200$~GeV dataset provided with the task (\texttt{z-gg2my59a-1.root} from femto.elte.hu). EPOS was not run here, and the whole analysis ran on a laptop in minutes. The 30 events are 6 hydro events $\times$ 5 freeze-out samplings (identical impact parameter in blocks of 5, all $b<3.2$~fm, i.e.\ about 0-5\%).
 
 \begin{center}\small
-\begin{tabular}{@{}p{3.0cm}p{5.2cm}p{8.6cm}@{}}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-choice & value & justification \\ \midrule
-particles & $\pi^+$: \texttt{ist==0}, \texttt{id==120}, $E=\sqrt{m^2+p^2}$ & identical bosons. The \texttt{e} branch is the mass (0.1380 to 0.1396 GeV in the file) \\
-acceptance & $0.15<p_T<1.0$ GeV/$c$, $|\eta|<1$ & STAR/PHENIX-like cuts used in the group's EPOS studies \\
-pair $k_T$ & $0.20\le k_T<0.30$ GeV/$c$ & two standard 50 MeV bins merged, giving the highest pair statistics in this file \\
-frame & LCMS, Bertsch-Pratt out/side/long & $K_\text{long}=0$, and the source is much more spherical than in the PCMS (Commun.\ Phys.\ 8, 55) \\
-pair cut & $Q_\text{LCMS}<\sqrt{0.15\,\text{GeV}\cdot m_T}=0.207$ GeV/$c$ & only pairs in the femtoscopic region, as in arXiv:2611.00996 and 2611.08069. Wide-angle pairs come from different homogeneity regions (flow) \\
-$D(\boldsymbol\rho)$ grid & TH3D, $211^3$ bins over $\pm100$ fm ($\Delta\rho=0.95$ fm) & as in 2611.00996. Odd $N$ puts $\rho=0$ on a bin centre \\
-symmetrisation & each pair at $+\boldsymbol\rho$ and $-\boldsymbol\rho$, weight $\tfrac12$ & $D(\boldsymbol\rho)=D(-\boldsymbol\rho)$ for identical particles. It is exact (no random-sign noise) and makes the FFT real \\
+\textbf{Choice} & \textbf{Value} & \textbf{Justification} \\ \midrule
+Particles & $\pi^+$ (\texttt{id==120}, \texttt{ist==0}), $E=\sqrt{m^2+p^2}$ & Identical bosons. The \texttt{e} branch holds the mass (0.1380 to 0.1396 GeV). \\
+Acceptance & $0.15<p_T<1.0$ GeV/$c$, $|\eta|<1$ & STAR/PHENIX-like cuts, as in the group's EPOS studies. \\
+Pair $k_T$ & $0.20\le k_T<0.30$ GeV/$c$ & Two standard 50 MeV bins merged for the best pair statistics. \\
+Frame & LCMS, Bertsch-Pratt (out, side, long) & $K_\text{long}=0$. The source is much more spherical than in the PCMS. \\
+Pair cut & $Q_\text{LCMS}<\sqrt{0.15\,\text{GeV}\cdot m_T}=0.207$ GeV/$c$ & Keeps the femtoscopic region, as in arXiv:2611.00996 and 2611.08069. Wide-angle pairs come from other homogeneity regions. \\
+$D(\boldsymbol\rho)$ grid & $211^3$ bins over $\pm100$ fm ($\Delta\rho=0.95$ fm) & As in arXiv:2611.00996. Odd $N$ puts $\rho=0$ at a bin centre. \\
+Symmetrisation & Each pair at $+\boldsymbol\rho$ and $-\boldsymbol\rho$, weight $\tfrac12$ & $D(\boldsymbol\rho)=D(-\boldsymbol\rho)$ holds exactly, so the FFT is real. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 With $K=(p_1+p_2)/2$, $r=x_1-x_2=(t,\mathbf r)$ in the lab, $k_T=\sqrt{K_x^2+K_y^2}$, $\cos\varphi=K_x/k_T$ (Commun.\ Phys.\ 8, 55, Eqs.~13-15):

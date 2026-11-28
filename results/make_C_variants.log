@@ -1,0 +1,63 @@
+=== N=111, rhoMax=100 fm ===
+pairs: 94508,  grid: 111^3 bins over +-100 fm (drho = 1.8018 fm)
+q grid: dq = 6.19921 MeV/c, |q_i| <= 0.340957 GeV/c
+fraction of pairs inside the grid: 0.62582
+check: C(0) = 2,  max |Im F| / F(0) = 8.89649e-17
+  q = (qo, qs, ql) [GeV/c]          C(FFT)     C(bin sum)  C(unbinned)
+  ( 0.006,  0.000,  0.000)      1.90380     1.90380     1.90395
+  ( 0.000,  0.019,  0.000)      1.63282     1.63282     1.63365
+  ( 0.000,  0.000,  0.031)      1.16850     1.16850     1.16921
+  ( 0.012, -0.019,  0.025)      1.18541     1.18541     1.18541
+  ( 0.062,  0.031, -0.043)      1.00259     1.00259     1.00294
+  ( 0.298,  0.000,  0.000)      1.00096     1.00096     0.99927
+  ( 0.000,  0.000,  0.298)      1.00579     1.00579     1.00476
+block 0: 11521 pairs in grid
+block 1: 7958 pairs in grid
+block 2: 10259 pairs in grid
+block 3: 8207 pairs in grid
+block 4: 12152 pairs in grid
+block 5: 9048 pairs in grid
+check out-long cross term: <pull^2> of C(qo,0,ql) - C(-qo,0,ql) for |q| < 0.1 GeV/c = 1.40634 (256 points; ~1 if no cross term)
+Wrote results/C_kT200_300_N111_R100.root
+=== N=311, rhoMax=100 fm ===
+pairs: 94508,  grid: 311^3 bins over +-100 fm (drho = 0.643087 fm)
+q grid: dq = 6.19921 MeV/c, |q_i| <= 0.960878 GeV/c
+fraction of pairs inside the grid: 0.62582
+check: C(0) = 2,  max |Im F| / F(0) = 1.54612e-16
+  q = (qo, qs, ql) [GeV/c]          C(FFT)     C(bin sum)  C(unbinned)
+  ( 0.006,  0.000,  0.000)      1.90393     1.90393     1.90395
+  ( 0.000,  0.019,  0.000)      1.63355     1.63355     1.63365
+  ( 0.000,  0.000,  0.031)      1.16912     1.16912     1.16921
+  ( 0.012, -0.019,  0.025)      1.18528     1.18528     1.18541
+  ( 0.062,  0.031, -0.043)      1.00239     1.00239     1.00294
+  ( 0.298,  0.000,  0.000)      0.99908     0.99908     0.99927
+  ( 0.000,  0.000,  0.298)      1.00521     1.00521     1.00476
+block 0: 11521 pairs in grid
+block 1: 7958 pairs in grid
+block 2: 10259 pairs in grid
+block 3: 8207 pairs in grid
+block 4: 12152 pairs in grid
+block 5: 9048 pairs in grid
+check out-long cross term: <pull^2> of C(qo,0,ql) - C(-qo,0,ql) for |q| < 0.1 GeV/c = 1.2518 (256 points; ~1 if no cross term)
+Wrote results/C_kT200_300_N311_R100.root
+=== N=317, rhoMax=150 fm ===
+pairs: 94508,  grid: 317^3 bins over +-150 fm (drho = 0.946372 fm)
+q grid: dq = 4.13281 MeV/c, |q_i| <= 0.652983 GeV/c
+fraction of pairs inside the grid: 0.629449
+check: C(0) = 2,  max |Im F| / F(0) = 1.56593e-16
+  q = (qo, qs, ql) [GeV/c]          C(FFT)     C(bin sum)  C(unbinned)
+  ( 0.004,  0.000,  0.000)      1.94853     1.94853     1.94855
+  ( 0.000,  0.012,  0.000)      1.78416     1.78416     1.78429
+  ( 0.000,  0.000,  0.021)      1.36788     1.36788     1.36800
+  ( 0.008, -0.012,  0.017)      1.39678     1.39678     1.39690
+  ( 0.041,  0.021, -0.029)      1.04773     1.04773     1.04817
+  ( 0.198,  0.000,  0.000)      1.00033     1.00033     0.99960
+  ( 0.000,  0.000,  0.198)      1.00072     1.00072     1.00073
+block 0: 11596 pairs in grid
+block 1: 8044 pairs in grid
+block 2: 10315 pairs in grid
+block 3: 8250 pairs in grid
+block 4: 12197 pairs in grid
+block 5: 9086 pairs in grid
+check out-long cross term: <pull^2> of C(qo,0,ql) - C(-qo,0,ql) for |q| < 0.1 GeV/c = 1.18614 (576 points; ~1 if no cross term)
+Wrote results/C_kT200_300_N317_R150.root

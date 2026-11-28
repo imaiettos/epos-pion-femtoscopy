@@ -1,0 +1,17 @@
+Info in <TMacOSXSystem::ACLiC>: creating shared library /Users/isabelamaiettosilverio/Documents/Postdoc Applications/ELTE Budapest Femtoscopy/analysis_task/./code/make_D_C.so
+
+
+(int) 0
+Processing code/make_D.C+("data/z-gg2my59a-1.root","results/D_kT200_300.root")...
+kT in [0.2, 0.3) GeV/c, mT(centre) = 0.286321 GeV, Q_LCMS cut < 0.207239 GeV/c
+
+Pairs in kT bin:              1410975
+Pairs after Q_LCMS cut:       94508
+Pairs with |rho_i| >= 100 fm: 35363  (37.418 %, these are in under/overflow)
+Integral of D in range:       59145  (sum of weights incl. overflow = 94508)
+Cross-check on 20000 pairs:
+  max rel. deviation rho (formula vs boost) = 4.9161e-15
+  max |K_long| in LCMS = 9.33427e-17 GeV/c
+  max |q0 - beta_out q_out| in LCMS = 0.000891925 GeV
+Wrote results/D_kT200_300.root
+

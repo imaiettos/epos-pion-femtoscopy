@@ -1,0 +1,28 @@
+Info in <TMacOSXSystem::ACLiC>: creating shared library /Users/isabelamaiettosilverio/Documents/Postdoc Applications/ELTE Budapest Femtoscopy/analysis_task/./code/make_C_C.so
+
+
+Processing code/make_C.C+("results/D_kT200_300.root","results/C_kT200_300.root",211,100.)...
+pairs: 94508,  grid: 211^3 bins over +-100 fm (drho = 0.947867 fm)
+q grid: dq = 6.19921 MeV/c, |q_i| <= 0.650917 GeV/c
+fraction of pairs inside the grid: 0.62582
+check: max |D(tree) - D(make_D)| = 0
+check: C(0) = 2,  max |Im F| / F(0) = 1.34019e-16
+
+  q = (qo, qs, ql) [GeV/c]          C(FFT)     C(bin sum)  C(unbinned)
+  ( 0.006,  0.000,  0.000)      1.90393     1.90393     1.90395
+  ( 0.000,  0.019,  0.000)      1.63338     1.63338     1.63365
+  ( 0.000,  0.000,  0.031)      1.16918     1.16918     1.16921
+  ( 0.012, -0.019,  0.025)      1.18523     1.18523     1.18541
+  ( 0.062,  0.031, -0.043)      1.00321     1.00321     1.00294
+  ( 0.298,  0.000,  0.000)      0.99914     0.99914     0.99927
+  ( 0.000,  0.000,  0.298)      1.00397     1.00397     1.00476
+block 0: 11521 pairs in grid
+block 1: 7958 pairs in grid
+block 2: 10259 pairs in grid
+block 3: 8207 pairs in grid
+block 4: 12152 pairs in grid
+block 5: 9048 pairs in grid
+
+check out-long cross term: <pull^2> of C(qo,0,ql) - C(-qo,0,ql) for |q| < 0.1 GeV/c = 1.17012 (256 points; ~1 if no cross term)
+Wrote results/C_kT200_300.root
+

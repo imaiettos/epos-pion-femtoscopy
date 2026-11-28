@@ -1,0 +1,60 @@
+/Users/isabelamaiettosilverio/Documents/Postdoc Applications/ELTE Budapest Femtoscopy/analysis_task/code/inspect_data.py:45: RuntimeWarning: divide by zero encountered in divide
+  eta = 0.5 * np.log((p + pz) / (p - pz))
+/Users/isabelamaiettosilverio/Documents/Postdoc Applications/ELTE Budapest Femtoscopy/analysis_task/code/inspect_data.py:45: RuntimeWarning: divide by zero encountered in log
+  eta = 0.5 * np.log((p + pz) / (p - pz))
+
+Header: {'iversn': 3259, 'laproj': 79, 'maproj': 197, 'latarg': 79, 'matarg': 197, 'engy': 200.0, 'nfull': 6, 'nfreeze': 5}
+
+Events: 30,  max np = 83535 (reader array size 84000)
+
+ evt  b[fm]     np  ist==0   pi+  pi+ acc
+   0   1.82  83007   14173  2622      677
+     pi+ mass from 'e': min 0.13800  max 0.13957 GeV
+     freeze-out t: min 0.2  median 43.0  max 4460969661038592.0  [fm/c]
+     freeze-out r_T: median 9.4  max 711296244776960.0  [fm]
+   1   1.82  83535   14199  2713      687
+   2   1.82  82837   14098  2649      690
+   3   1.82  83059   14133  2769      648
+   4   1.82  83061   14114  2626      640
+   5   2.67  68455   11686  2203      517
+   6   2.67  68532   11828  2231      553
+   7   2.67  67880   11677  2236      570
+   8   2.67  68909   11869  2197      514
+   9   2.67  68570   11789  2203      538
+  10   1.79  80343   13616  2581      644
+  11   1.79  80451   13598  2619      661
+  12   1.79  80120   13539  2601      633
+  13   1.79  80596   13666  2615      630
+  14   1.79  80379   13491  2577      624
+  15   3.17  68150   11694  2225      554
+  16   3.17  68905   11832  2255      554
+  17   3.17  69358   11933  2246      584
+  18   3.17  69869   11977  2251      540
+  19   3.17  69108   11983  2230      556
+  20   1.99  81507   13742  2571      647
+  21   1.99  81332   13621  2612      656
+  22   1.99  82221   14036  2661      641
+  23   1.99  82791   13994  2642      658
+  24   1.99  81783   13778  2683      707
+  25   2.49  74942   12753  2452      576
+  26   2.49  74949   12828  2461      645
+  27   2.49  74060   12540  2405      617
+  28   2.49  74222   12515  2385      634
+  29   2.49  74062   12532  2375      588
+
+ist values present: [-2 -1  0  1  3  6  7  8  9 21 25 29 31]
+
+pi+pi+ pairs in acceptance, summed over 30 events:
+  kT bin [GeV/c]   all pairs  Q_LCMS cut
+  0.175-0.225        675758       42076
+  0.225-0.275        713633       49191
+  0.275-0.325        682848       40862
+  0.325-0.375        600063       31592
+  0.375-0.425        496487       23347
+  0.425-0.475        388213       17076
+  0.475-0.525        298328       12145
+  0.525-0.575        218873        8594
+  0.575-0.625        144243        5966
+  0.625-0.675         88178        4243
+  0.675-0.725         51802        3035
+

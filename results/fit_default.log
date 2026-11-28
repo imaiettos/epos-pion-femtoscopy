@@ -1,0 +1,11 @@
+[default] 3D fit, |q| < 0.30 GeV/c, block errors, 237384 points, status 0
+  lambda = 1.0992 +- 0.0033
+  R_out  = 8.822 +- 0.026 fm
+  R_side = 8.220 +- 0.027 fm
+  R_long = 9.110 +- 0.025 fm
+  alpha  = 1.3658 +- 0.0035
+  chi2/NDF = 417380.5/237379 = 1.758
+RESULT default qmax=0.30 err=0 alphafix=0.0 lambda=1.0992(0.0033) Ro=8.822(0.026) Rs=8.220(0.027) Rl=9.110(0.025) alpha=1.3658(0.0035) chi2ndf=1.758
+  1D out : lambda = 1.014 +- 0.009, R = 8.28 +- 0.10 fm, alpha = 1.604 +- 0.032, chi2/NDF = 17.1/45
+  1D side: lambda = 0.991 +- 0.009, R = 6.66 +- 0.11 fm, alpha = 1.742 +- 0.048, chi2/NDF = 131.2/45
+  1D long: lambda = 1.164 +- 0.029, R = 10.89 +- 0.35 fm, alpha = 1.155 +- 0.039, chi2/NDF = 57.6/45

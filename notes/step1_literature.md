@@ -91,10 +91,12 @@ C(q) = 1 + λ exp(−|q_o²R_o² + q_s²R_s² + q_l²R_l²|^{α/2} / (ħc)^α), 
 
 This corresponds to a 3D Lévy pair source with scales R (the single-particle Lévy scale would be R/2^{1/α}, see 2611.08069 Eq. 13).
 
-## Proposed choices (to confirm with me before coding)
-1. π⁺π⁺ (id 120, ist 0), 0.15 < pT < 1.0 GeV/c, |η| < 1. Energy E = √(m² + p²) from the `e` (mass) branch.
-2. One kT bin: choose after step 2 (statistics). Default candidate 0.175-0.375 GeV/c (wider bin if the file is small), or a standard 50 MeV bin if there are enough pairs.
-3. Q_LCMS < √(0.15 GeV · m_T), with m_T at the kT-bin center (as in 2611.08069).
-4. D(ρ): TH3 with 211 bins over [−100, 100] fm per axis (as in 2611.00996). Fill **both** +ρ and −ρ with weight ½. Exactly symmetric, unlike the random sign, which adds noise. The imaginary part of the FFT then vanishes, which is a free check.
-5. FFT with FFTW (via ROOT TVirtualFFT if the build has it). Center the grid. C = 1 + Re F[D](q)/F[D](0). Check C(0) = 2 and Im ≈ 0.
-6. Fit within a sphere |q| < 0.3 GeV/c (vary 0.2/0.4), uniform errors rescaled to χ²/NDF = 1. λ is bounded at ≥ 0 and α in (0, 2].
+## Choices taken from this literature review
+These were proposed after reading the papers and then used in the analysis. Where the final choice differs from the first proposal, the reason is given.
+
+1. π⁺π⁺ (`id == 120`, `ist == 0`), 0.15 < pT < 1.0 GeV/c, |η| < 1. Energy E = √(m² + p²) with m from the `e` (mass) branch.
+2. One kT bin: **0.20 ≤ kT < 0.30 GeV/c**. First proposal was 0.175-0.375 GeV/c if the file turned out small. After counting pairs in step 2 (about 90 k after the Q cut), two standard 50 MeV bins were enough.
+3. Q_LCMS < √(0.15 GeV · m_T), with m_T at the kT-bin center (as in 2611.08069), which gives Q < 0.207 GeV/c.
+4. D(ρ): TH3D with 211 bins over [−100, 100] fm per axis (as in 2611.00996). Each pair is filled at both +ρ and −ρ with weight ½. This is exactly symmetric, unlike the random sign, which adds noise, and the imaginary part of the FFT then vanishes, which is a free check.
+5. FFT with FFTW via ROOT TVirtualFFT, grid centered. C = 1 + Re F[D](q)/F[D](0). Checked C(0) = 2 and Im ≈ 0.
+6. Fit within a sphere |q| < 0.3 GeV/c (0.2 and 0.4 as variations), with 0 ≤ λ ≤ 2 and 0.2 ≤ α ≤ 2. **Errors from the spread of C(q) over the 6 hydro events** in the file. First proposal was uniform errors rescaled to χ²/NDF = 1 (as in 2611.00996). These were kept as a systematic variation, because the 6-block errors are a real statistical estimate.

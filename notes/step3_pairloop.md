@@ -1,4 +1,4 @@
-# Step 3: Pair loop and D(ρ) (2026-11-22, first version)
+# Step 3: Pair loop and D(ρ) (2026-11-22)
 
 Code: `code/make_D.C` (C++ ROOT macro, compiled with ACLiC). Output: `results/D_kT200_300.root`, log `results/make_D.log`.
 
@@ -36,7 +36,7 @@ Run time ≈ 7 s for all 30 events.
 
 - The ordering long > out > side is plausible for central Au+Au at low kT.
 - The RMS values are much larger than Lévy R values (~5-8 fm) because of the heavy tails, which is exactly why the Lévy shape is used.
-- Statistics per 3D bin are low: about 50 counts at ρ = 0 in a 3×3-bin central "tube". **For the D(ρ) slices plots, use either full 1D projections or slices with a band of a few fm around 0 in the other two directions.** To be decided at the plotting step (Nov 24-25).
+- Statistics per 3D bin are low: about 50 counts at ρ = 0 in a 3×3-bin central "tube". For the D(ρ) plots both are therefore shown: full 1D projections and slices with a ±3.3 fm band in the other two directions (see below).
 
 ## D(ρ) slices plot (`code/plot_D.C`, output `plots/D_slices.png/.pdf`)
 - Per direction there are two curves, each normalized to unit area and shown as a density [1/fm]:

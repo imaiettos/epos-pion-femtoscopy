@@ -15,7 +15,7 @@ Script: `code/inspect_data.py`. Full output: `notes/step2_inspect_output.txt`.
 ## File content
 - Header: EPOS version 3259, Au(197,79)+Au, √s_NN = 200 GeV, `nfull = 6`, `nfreeze = 5`.
 - Tree `teposevent`: 30 entries. Per particle: `px py pz e(mass) x y z t id ist ity ior jor zus`. Per event: `np bim` (impact parameter), `psi2…`, `ecci2…`.
-- **30 events = 6 hydro events × 5 freeze-out samples.** `bim` repeats in blocks of 5 (1.82, 2.67, 1.79, 3.17, 1.99, 2.49 fm), and particle numbers differ within a block. So the 5 events in a block share the same hydro evolution but are independent Cooper-Frye samplings + afterburner. Every b < 3.2 fm, i.e. very central (≈0-5 %).
+- 30 events = 6 hydro events × 5 freeze-out samples. `bim` repeats in blocks of 5 (1.82, 2.67, 1.79, 3.17, 1.99, 2.49 fm), and particle numbers differ within a block. So the 5 events in a block share the same hydro evolution but are independent Cooper-Frye samplings + afterburner. Every b < 3.2 fm, i.e. very central (≈0-5 %).
   - Consequence: the 30 events are not 30 independent fireballs. This is fine for same-event pairs, but must be kept in mind for any event-by-event error estimate (use the 6 blocks).
 - `ist` values present: −2 −1 0 1 3 6 7 8 9 21 25 29 31. Only `ist == 0` is used.
 
@@ -35,7 +35,7 @@ These are pions from weak decays (K⁰_S at cτ ≈ 2.7 cm, Λ at 7.9 cm, K± at
 - They sit at |ρ| ≫ 100 fm, so the pairs they form fall outside any reasonable ρ grid, into the over/underflow bins.
 - Under the task's normalization, C = 1 + F[D](q)/F[D](0) with F[D](0) = the in-range sum, these pairs drop out, and C(0) = 2, λ ≈ 1.
 - Under the papers' normalization (total including overflow), they would give λ < 1: roughly (1 − 0.18)² ≈ 0.67 for the pair fraction where both pions are "core". This is the core-halo picture.
-- **To report:** how many pairs land in overflow. It is the natural cross-check that relates our λ ≈ 1 to the λ < 1 of the papers.
+- To report: how many pairs land in overflow. It is the natural cross-check that relates our λ ≈ 1 to the λ < 1 of the papers.
 
 ## Pair statistics (π⁺π⁺ in acceptance, i < j, 30 events summed)
 | kT [GeV/c] | all pairs | Q_LCMS < √(0.15 GeV · m_T) |
@@ -54,7 +54,7 @@ These are pions from weak decays (K⁰_S at cτ ≈ 2.7 cm, Λ at 7.9 cm, K± at
 
 The Q cut keeps only ≈ 6 % of the pairs. That is expected: Q < 0.2 GeV/c is a small fraction of the full relative-momentum space.
 
-**Is ~40-90 k pairs enough?** F[D](q)/F[D](0) is just the pair average of cos(q·ρ/ħc), so its statistical error is ≲ 1/√(2N) ≈ 0.003 for N ≈ 50 k. That is small compared with the peak height of 1.
+Is ~40-90 k pairs enough? F[D](q)/F[D](0) is just the pair average of cos(q·ρ/ħc), so its statistical error is ≲ 1/√(2N) ≈ 0.003 for N ≈ 50 k. That is small compared with the peak height of 1.
 - A sparse 3D histogram (most of the 211³ bins empty) is not a problem for the FFT. The FFT is linear, and binning only adds a small sinc-type smearing.
 - It *is* a problem for looking at D(ρ) itself. Show 1D slices summed over a few central bins, or projections, rather than single-bin lines.
 

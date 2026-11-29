@@ -16,4 +16,4 @@ Before submitting (yours):
 - Read the summary once and adjust anything you would phrase differently.
 - Optionally check the Q_LCMS-cut values against the arXiv PDFs yourself.
 
-Note: EPOS was not run. The task provides a pre-generated EPOS file (30 events). All analysis runs locally in about 2 minutes.
+EPOS was not run. The task provides a pre-generated EPOS file (30 events). All analysis runs locally in about 2 minutes.

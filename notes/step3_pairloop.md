@@ -9,8 +9,8 @@ Run time ≈ 7 s for all 30 events.
 
 ## Numbers
 - kT ∈ [0.20, 0.30) GeV/c, m_T(center) = 0.2863 GeV, which gives Q_LCMS < 0.2072 GeV/c.
-- Pairs in the kT bin: 1 410 975. After the Q_LCMS cut: **94 508**.
-- Pairs with any |ρ_i| ≥ 100 fm: 35 363 = **37.4 %**. These are in under/overflow (the long-lived decay halo, see step 2).
+- Pairs in the kT bin: 1 410 975. After the Q_LCMS cut: 94 508.
+- Pairs with any |ρ_i| ≥ 100 fm: 35 363 = 37.4 %. These are in under/overflow (the long-lived decay halo, see step 2).
   - So the in-range integral is 59 145 = 62.6 % of the pairs. This is the λ that a normalization including overflow (as in 2611.00996) would give.
   - Our task normalization, F[D](0) = in-range sum, gives λ close to 1 instead.
 
@@ -23,7 +23,7 @@ Run time ≈ 7 s for all 30 events.
 | D(ρ) = D(−ρ) | exact by construction (max difference 0) |
 | np ≤ npMax | passed |
 
-**Note on q0 ≠ β·q.** q·K = (m1² − m2²)/2 vanishes only for equal masses. In this file some π⁺ have m = 0.1380 instead of 0.1396 GeV, giving q·K ≈ 2×10⁻⁴ GeV² and q0 − β q_out ≈ 1 MeV (consistent with the value above).
+Note on q0 ≠ β·q. q·K = (m1² − m2²)/2 vanishes only for equal masses. In this file some π⁺ have m = 0.1380 instead of 0.1396 GeV, giving q·K ≈ 2×10⁻⁴ GeV² and q0 − β q_out ≈ 1 MeV (consistent with the value above).
 - Effect on the Bose-Einstein phase: (q0 − β q_out)·t/ħc ≈ 0.001 × 10 fm / 0.197 ≈ 0.05 rad for core pairs, i.e. a < 0.1 % change of the cosine. Negligible.
 - It also confirms that E really is computed from the per-particle mass.
 
@@ -40,11 +40,11 @@ Run time ≈ 7 s for all 30 events.
 
 ## D(ρ) slices plot (`code/plot_D.C`, output `plots/D_slices.png/.pdf`)
 - Per direction there are two curves, each normalized to unit area and shown as a density [1/fm]:
-  - **full projection**: sum over all in-range bins of the other two axes (59 145 pairs).
-  - **band slice**: other two components with |ρ_j| < 3.32 fm, i.e. 7 central bins (3 500-4 000 pairs).
+  - full projection: sum over all in-range bins of the other two axes (59 145 pairs).
+  - band slice: other two components with |ρ_j| < 3.32 fm, i.e. 7 central bins (3 500-4 000 pairs).
 - Identical axes on all three pads: ρ ∈ [−60, 60] fm (linear), D ∈ [10⁻⁵, 0.5] fm⁻¹ (log y, log axes are only excluded for C(q) plots).
-- **Observation:** in all three directions the slice has a higher, narrower peak and much steeper tails than the projection.
-- **Interpretation:**
+- Observation: in all three directions the slice has a higher, narrower peak and much steeper tails than the projection.
+- Interpretation:
   - For an elliptically contoured 3D Lévy source, the 1D projection is again a 1D Lévy with the same α and R (stability under projection), with tails ∝ |ρ|^−(1+α).
   - A slice through the center follows the 3D density along an axis, with tails ∝ |ρ|^−(3+α).
   - For a Gaussian (α = 2) projection and slice have the same shape.

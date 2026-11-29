@@ -55,7 +55,7 @@ where $K=(p_1+p_2)/2$ and $r=x_1-x_2=(t,\mathbf r)$ are taken in the lab frame, 
 \end{center}
 
 \sect{2\quad From $D(\boldsymbol\rho)$ to $C(\mathbf q)$ with FFT}
-Neglecting final-state interactions (plane waves), the correlation function is
+Neglecting final-state interactions (plane waves), the correlation function is (Eq.~4 of Ref.~\cite{arpasi})
 \begin{equation}
 C(\mathbf q)=1+\frac{\mathrm{Re}\,F[D](\mathbf q)}{F[D](0)},\qquad
 F[D](\mathbf q)=\sum_{\boldsymbol\rho}D(\boldsymbol\rho)\,e^{i\mathbf q\cdot\boldsymbol\rho/\hbar c}.
@@ -65,7 +65,7 @@ As in \cite{arpasi,huang}, it is computed with FFTW \cite{fftw} (3D real-to-comp
 The $\rho$ range $L=200$ fm sets the momentum resolution, $\Delta q=2\pi\hbar c/L=6.2$ MeV/$c$, and the bin width $\Delta\rho$ sets the reach, $|q_i|\le\pi\hbar c/\Delta\rho=0.65$ GeV/$c$, the highest $q$ the grid can represent (the Nyquist limit of the discrete Fourier transform \cite{numrec}). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. As a check of the grid, the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
 
 \sect{3\quad 3D Lévy fit}
-The 3D correlation function is fitted with
+The 3D correlation function is fitted with the Lévy form used in \cite{arpasi,szilagyi,kincses3d},
 \begin{equation}
 C(\mathbf q)=1+\lambda\exp\!\left(-\left[\frac{q_o^2R_o^2+q_s^2R_s^2+q_l^2R_l^2}{(\hbar c)^2}\right]^{\alpha/2}\right)
 \label{eq:fit}

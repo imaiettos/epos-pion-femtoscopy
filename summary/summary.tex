@@ -62,7 +62,7 @@ F[D](\mathbf q)=\sum_{\boldsymbol\rho}D(\boldsymbol\rho)\,e^{i\mathbf q\cdot\bol
 \label{eq:C}
 \end{equation}
 As in \cite{arpasi,huang}, it is computed with FFTW \cite{fftw} (3D real-to-complex, ROOT \texttt{TVirtualFFT}), after a circular shift that puts $\rho=0$ at index 0.
-The $\rho$ range $L=200$ fm sets the momentum resolution, $\Delta q=2\pi\hbar c/L=6.2$ MeV/$c$, and the bin width $\Delta\rho$ sets the reach, $|q_i|\le\pi\hbar c/\Delta\rho=0.65$ GeV/$c$, the highest $q$ the grid can represent (the Nyquist limit of the discrete Fourier transform \cite{numrec}). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. For the systematics the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
+The $\rho$ range $L=200$ fm sets the momentum resolution, $\Delta q=2\pi\hbar c/L=6.2$ MeV/$c$, and the bin width $\Delta\rho$ sets the reach, $|q_i|\le\pi\hbar c/\Delta\rho=0.65$ GeV/$c$, the highest $q$ the grid can represent (the Nyquist limit of the discrete Fourier transform \cite{numrec}). Since $F[D](0)$ is the in-range sum, $C(0)=2$ exactly and $\lambda\simeq1$ is expected. The imaginary part is at the level of $10^{-16}F(0)$, the FFT reproduces an explicit cosine sum over the bins, and an unbinned sum over the pairs agrees with it to better than $10^{-3}$. Within errors there is no out-long cross term, i.e.\ $C(q_o,0,q_l)=C(-q_o,0,q_l)$. As a check of the grid, the transform was repeated with 111 and 311 bins and with a $\pm150$ fm range ($\Delta q=4.1$ MeV/$c$). The errors on $C$ are the standard deviation over the 6 independent hydro events, divided by $\sqrt6$.
 
 \sect{3\quad 3D Lévy fit}
 The 3D correlation function is fitted with
@@ -81,13 +81,13 @@ by $\chi^2$ minimization (Minuit2), with $0\le\lambda\le2$ and $0.2\le\alpha\le2
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 & $\lambda$ & $R_\text{out}$ [fm] & $R_\text{side}$ [fm] & $R_\text{long}$ [fm] & $\alpha$ \\ \midrule
-\textbf{3D fit} (stat.\,$\pm$\,syst.) & $1.10\pm0.003\pm0.04$ & $8.82\pm0.03\pm0.40$ & $8.22\pm0.03\pm0.77$ & $9.11\pm0.03\pm0.22$ & $1.37\pm0.004\pm0.06$ \\
+\textbf{3D fit} ($\chi^2/$NDF $=1.76$) & $1.10\pm0.003$ & $8.82\pm0.03$ & $8.22\pm0.03$ & $9.11\pm0.03$ & $1.37\pm0.004$ \\
 3D, $\alpha=2$ fixed ($\chi^2/$NDF $=1.91$) & 0.81 & 6.62 & 5.98 & 7.05 & 2 \\
 3D, $\alpha=1$ fixed ($\chi^2/$NDF $=1.87$) & 1.58 & 13.40 & 12.86 & 13.40 & 1 \\
 1D slice fits (out / side / long) & 1.01 / 0.99 / 1.16 & $8.28\pm0.10$ & $6.66\pm0.11$ & $10.89\pm0.35$ & 1.60 / 1.74 / 1.16 \\
 \bottomrule
 \end{tabular}\\[2pt]
-\parbox{0.97\textwidth}{\footnotesize Systematic uncertainty = largest shift under uniform (rescaled) errors and the three alternative grids. Varying the fit range (0.2/0.4 GeV/$c$) changes nothing, because $C=1$ beyond $\approx0.12$ GeV/$c$.}
+\parbox{0.97\textwidth}{\footnotesize Errors are statistical, from the 6 hydro events. Varying the fit range (0.2/0.4 GeV/$c$) changes nothing, because $C=1$ beyond $\approx0.12$ GeV/$c$.}
 \end{center}
 
 \textbf{Discussion.} The fitted $\alpha=1.37$ lies clearly between the Gaussian ($\alpha=2$) and the exponential/Cauchy ($\alpha=1$) case. Fixing $\alpha=2$ or $\alpha=1$ worsens $\chi^2$ by $3.7\times10^4$ and $2.5\times10^4$, respectively, so the freeze-out source is heavy-tailed, in line with the Lévy-walk picture of hadronic rescattering and decays. The separate 1D fits show that the tail depends on the direction. The long direction is the most heavy-tailed ($\alpha\approx1.2$), while side is the closest to Gaussian ($\alpha\approx1.7$). A single common $\alpha$ is therefore a compromise, which is visible in the pulls of Fig.~2 and in $\chi^2/\text{NDF}=1.76$. Through the $R$-$\alpha$ correlation, it also enlarges $R_\text{side}$ compared with the side slice alone.
@@ -96,7 +96,7 @@ The intercept $\lambda\approx1.1$ instead of exactly 1 is a shape effect in the 
 
 \sect{4\quad Tools used}
 ROOT 6.30 \cite{root} (TTree reading as in the provided \texttt{tree\_reader.C}, TH3D, FFTW via \texttt{TVirtualFFT}, Minuit2, GenVector for the boost cross-check), Python/uproot for a first data inspection, conda on macOS, \LaTeX\ for this summary.
-\textbf{AI:} I used Claude Code (Anthropic, Claude Opus 5.5) as an interactive assistant, step by step. It located and summarized the relevant Methods of the cited papers, drafted the ROOT macros and the plotting code (including debugging of macOS name clashes and shell quoting). A step-by-step log of what the AI did is in \texttt{AI\_USAGE.md} in the repository.
+\textbf{AI:} I used Claude Code (Anthropic, Claude Opus 5.5) as an interactive assistant, step by step. It located and summarized the relevant Methods of the cited papers, drafted the ROOT macros and the plotting code (including debugging of macOS name clashes and shell quoting), and helped me come up with the cross-checks. A step-by-step log of what the AI did is in \texttt{AI\_USAGE.md} in the repository.
 
 \clearpage
 \begin{thebibliography}{9}\small

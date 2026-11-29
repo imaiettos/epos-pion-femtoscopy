@@ -17,7 +17,7 @@ Run time ≈ 7 s for all 30 events.
 ## Sanity checks (all on the first 20 000 accepted pairs)
 | check | result |
 |---|---|
-| ρ from Eqs. 13-15 vs explicit `ROOT::Math::BoostZ` of x1, x2, then ρ = r′ − β′t′ | max relative deviation 5×10⁻¹⁵ (passed) |
+| ρ from Eqs. 13-15 of Commun. Phys. 8, 55 (2025) vs explicit `ROOT::Math::BoostZ` of x1, x2, then ρ = r′ − β′t′ | max relative deviation 5×10⁻¹⁵ (passed) |
 | K_long in the LCMS | ≤ 10⁻¹⁶ GeV/c (passed) |
 | q0 − β_out q_out in the LCMS | ≤ 0.9 MeV (not 0), see note |
 | D(ρ) = D(−ρ) | exact by construction (max difference 0) |

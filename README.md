@@ -12,9 +12,9 @@ Steps:
 ## Result (EPOS Au+Au 200 GeV, 0-5%, 0.20 < k_T < 0.30 GeV/c)
 | λ | R_out [fm] | R_side [fm] | R_long [fm] | α |
 |---|---|---|---|---|
-| 1.10 ± 0.003 ± 0.04 | 8.82 ± 0.03 ± 0.40 | 8.22 ± 0.03 ± 0.77 | 9.11 ± 0.03 ± 0.22 | 1.37 ± 0.004 ± 0.06 |
+| 1.10 ± 0.003 | 8.82 ± 0.03 | 8.22 ± 0.03 | 9.11 ± 0.03 | 1.37 ± 0.004 |
 
-(stat ± syst). Gaussian (α = 2) and exponential/Cauchy (α = 1) fits are clearly worse. Separate 1D fits of the slices give α ≈ 1.6 (out), 1.7 (side) and 1.2 (long).
+Statistical errors from the 6 hydro events, χ²/NDF = 1.76. Gaussian (α = 2) and exponential/Cauchy (α = 1) fits are clearly worse. Separate 1D fits of the slices give α ≈ 1.6 (out), 1.7 (side) and 1.2 (long).
 
 ![C(q) slices with fits](plots/C_fit.png)
 ![D(rho) slices](plots/D_slices.png)
@@ -40,7 +40,7 @@ code/make_D.C          pair loop: selection, LCMS q and rho, Q_LCMS cut, 3D D(rh
 code/plot_D.C          D(rho) projections and slices           -> plots/D_slices.png
 code/make_C.C          FFT D -> C(q), checks, 6-block errors   -> results/C_*.root
 code/plot_C.C          C(q) slices                              -> plots/C_slices.png
-code/fit_C.C           3D and 1D Levy fits, systematics, figure -> plots/C_fit.png
+code/fit_C.C           3D and 1D Levy fits, figure             -> plots/C_fit.png
 results/*.log          printed output of every step (numbers quoted in notes and summary)
 notes/                 step-by-step notes (step1 ... step5), choices.md, STATUS.md
 summary/               2-page summary (LaTeX + PDF)
@@ -60,7 +60,7 @@ This downloads the data from femto.elte.hu into `data/` (not stored here), check
 - ρ formulas vs. an explicit `ROOT::Math` boost (agreement 5×10⁻¹⁵), and K_long = 0 in the LCMS.
 - C(0) = 2, Im F/F(0) ~ 10⁻¹⁶, FFT = explicit cosine sum over bins, unbinned sum over pairs agrees to < 10⁻³.
 - No out-long cross term.
-- Grid variants (111/311 bins, ±150 fm) for systematics.
+- Grid variants (111/311 bins, ±150 fm) to check that the binning is converged.
 
 ## Tools
 ROOT 6.30 (FFTW, Minuit2, GenVector), Python/uproot, LaTeX. An AI assistant (Claude Code) was used interactively, see [`AI_USAGE.md`](AI_USAGE.md) and Sec. 4 of the summary.

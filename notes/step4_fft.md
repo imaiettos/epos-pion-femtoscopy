@@ -50,7 +50,7 @@ Direct comparison table:
 - side: the widest peak (smallest R_side) and the most Gaussian-looking shape.
 - Resolution warning: with Δq = 6.2 MeV/c the long peak is sampled by only ~4 points above C = 1.2, see the grid variants below.
 
-## Grid variants (systematics, as in 2611.00996)
+## Grid variants (checks, as in 2611.00996)
 See `results/make_C_variants.log`. Output: `results/C_kT200_300_N<N>_R<range>.root`.
 
 | grid | Δρ [fm] | Δq [MeV/c] | q reach [GeV/c] | in-range pairs | C(0) | Im/F(0) | cross-term ⟨pull²⟩ |
@@ -71,7 +71,7 @@ C at the same q points (first three grids share the q grid):
 | (0, 0, 0.298) | 1.00579 | 1.00397 | 1.00521 | 1.00476 |
 
 Conclusions:
-- ρ bin width (Δρ): going from 211 to 311 bins changes C by ≤ 2×10⁻⁴ in the peak, so 211 bins is converged. With 111 bins the peak moves by ~10⁻³ and near q = 0.3 GeV/c it deviates by ~2×10⁻³ from the unbinned value: aliasing, because 0.3 GeV/c is close to its Nyquist limit of 0.34 GeV/c. So do not fit up to 0.3 GeV/c with the 111-bin grid. Use it only with a smaller fit range, or treat the difference as a binning systematic.
+- ρ bin width (Δρ): going from 211 to 311 bins changes C by ≤ 2×10⁻⁴ in the peak, so 211 bins is converged. With 111 bins the peak moves by ~10⁻³ and near q = 0.3 GeV/c it deviates by ~2×10⁻³ from the unbinned value: aliasing, because 0.3 GeV/c is close to its Nyquist limit of 0.34 GeV/c. So do not fit up to 0.3 GeV/c with the 111-bin grid. Use it only with a smaller fit range.
 - ρ range: going from ±100 to ±150 fm raises the in-range fraction only from 62.6 % to 62.9 %. The halo pions are centimeters to meters away, far beyond either range, so the truncation of D does not matter for the core. The only effect is a 0.6 % change of F[D](0), i.e. ≈ 0.006 on λ.
 - q resolution: the ±150 fm grid gives Δq = 4.1 MeV/c, so the narrow long peak gets ~50 % more points (C(0,0,21 MeV/c) = 1.37 is now on the grid). This variant is the main cross-check for the fitted R_long and α in step 5.
 - All variants: C(0) = 2, Im ≈ 10⁻¹⁶, FFT = direct cosine sum, no out-long cross term.

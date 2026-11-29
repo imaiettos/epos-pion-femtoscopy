@@ -21,7 +21,7 @@ $PY code/inspect_data.py data/z-gg2my59a-1.root | tee notes/step2_inspect_output
 $ROOTCMD -e 'gSystem->Load("libGenVector")' 'code/make_D.C+("data/z-gg2my59a-1.root","results/D_kT200_300.root")' | tee results/make_D.log
 $ROOTCMD 'code/plot_D.C+("results/D_kT200_300.root","plots/D_slices")'
 
-# 4. FFT -> C(q) (default grid + grid variants for systematics)
+# 4. FFT -> C(q) (default grid + grid variants as a check)
 $ROOTCMD 'code/make_C.C+("results/D_kT200_300.root","results/C_kT200_300.root",211,100.)' | tee results/make_C.log
 for nr in 111:100 311:100 317:150; do
   n=${nr%%:*}; r=${nr##*:}
@@ -29,7 +29,7 @@ for nr in 111:100 311:100 317:150; do
 done | tee results/make_C_variants.log
 $ROOTCMD 'code/plot_C.C+("results/C_kT200_300.root","plots/C_slices")'
 
-# 5. fits: default (with figure) + systematic variants
+# 5. fits: default (with figure) + variants as a check
 $ROOTCMD 'code/fit_C.C+("results/C_kT200_300.root","default",0.3,0,0.,"plots/C_fit")' | tee results/fit_default.log
 {
   $ROOTCMD 'code/fit_C.C+("results/C_kT200_300.root","uniform",0.3,1,0.,"")'

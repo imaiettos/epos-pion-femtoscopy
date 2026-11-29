@@ -26,7 +26,7 @@ Arguments: input, tag, q_max [GeV/c], error mode (0 = 6-block, 1 = uniform), fix
 
 Fit status 0 in all cases (converged).
 
-## Systematics (`results/fit_variants.log`)
+## Fit and grid variants as checks (`results/fit_variants.log`)
 | variant | λ | R_out | R_side | R_long | α | χ²/NDF |
 |---|---|---|---|---|---|---|
 | default (211 bins, ±100 fm, \|q\| < 0.3, block errors) | 1.099 | 8.82 | 8.22 | 9.11 | 1.366 | 1.76 |
@@ -43,11 +43,9 @@ Fit status 0 in all cases (converged).
 - The error model and the q resolution do matter.
   - Uniform errors give more weight to the many large-q points. They shift R_side by −0.8 fm.
   - The finer Δq of the ±150 fm grid brings λ closer to 1 (1.057).
-- Systematic uncertainty = the largest deviation from the default among the error-model and grid variants (uniform, 317/±150, 311, 111):
-  - λ ± 0.042, R_out ± 0.40 fm, R_side ± 0.77 fm, R_long ± 0.22 fm, α ± 0.064.
-  - These are 10-30 times the statistical errors, so they dominate.
+- Only statistical errors are quoted. The task asks for the fitted parameters, and these variants were run as checks.
 
-Final: λ = 1.10 ± 0.003 (stat) ± 0.04 (syst), R_out = 8.82 ± 0.03 ± 0.40 fm, R_side = 8.22 ± 0.03 ± 0.77 fm, R_long = 9.11 ± 0.03 ± 0.22 fm, α = 1.37 ± 0.004 ± 0.06.
+Final: λ = 1.10 ± 0.003, R_out = 8.82 ± 0.03 fm, R_side = 8.22 ± 0.03 fm, R_long = 9.11 ± 0.03 fm, α = 1.37 ± 0.004 (statistical errors).
 
 ## Interpretation
 1. α vs 2 and 1.

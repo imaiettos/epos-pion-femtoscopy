@@ -13,27 +13,27 @@ Sources actually read (and how):
 
 - PCMS (pair rest frame) is rejected because the source is strongly non-spherical there.
 - LCMS: boost along the beam (z) such that K_long = 0.
-- out ∥ (K_x, K_y, 0). long ∥ beam. side ⟂ both.
-- In LCMS: K = (K_out, 0, 0), β = (K_out/K_0, 0, 0), so for identical particles q_0 = β_out q_out (Eq. 12).
+- The out axis points along the transverse pair momentum (K_x, K_y, 0), the long axis is the beam direction, and the side axis is perpendicular to both.
+- In LCMS: K = (K_out, 0, 0), β = (K_out/K_0, 0, 0), so for identical particles q_0 = β_out q_out (Eq. 12 of Commun. Phys. 8, 55 (2025)).
 
 Definitions: K = (p1+p2)/2, r = x1 − x2 = (t, r_x, r_y, r_z) in the lab,
 k_T = √(K_x²+K_y²), cos φ = K_x/k_T, sin φ = K_y/k_T.
 
-Eqs. 13-15 (identical in 2611.08069, 2610.18257, 2610.16786):
+Eqs. 13-15 of Commun. Phys. 8, 55 (2025) (the same equations appear in 2611.08069, 2610.18257 and 2610.16786):
 
     ρ_out  = r_x cosφ + r_y sinφ − k_T/(K_0² − K_z²) · (K_0 t − K_z r_z)
     ρ_side = −r_x sinφ + r_y cosφ
     ρ_long = (K_0 r_z − K_z t) / √(K_0² − K_z²)
 
-### Where the time term comes from (my derivation, so that I can explain it)
+### Where the time term comes from
 1. Longitudinal boost with β_L = K_z/K_0, γ_L = K_0/√(K_0²−K_z²):
    - r_long' = γ_L (r_z − β_L t) = (K_0 r_z − K_z t)/√(K_0²−K_z²), which is ρ_long.
    - t' = γ_L (t − β_L r_z) = (K_0 t − K_z r_z)/√(K_0²−K_z²).
    - In the LCMS: K_0' = √(K_0²−K_z²), K_out' = k_T (k_T is invariant under the z boost).
-2. ρ_out = r_out − β_out' t' with β_out' = k_T/K_0' gives exactly Eq. 13.
-3. Why ρ = r − β t: for identical on-shell particles q·K = 0 ⇒ q_0 = β·q, so the plane-wave phase is
+2. ρ_out = r_out − β_out' t' with β_out' = k_T/K_0' gives exactly Eq. 13 of Commun. Phys. 8, 55 (2025).
+3. Why ρ = r − β t: for identical on-shell particles q·K = 0 ⇒ q_0 = β·q (Eq. 12 of Commun. Phys. 8, 55 (2025)), so the plane-wave phase is
    q·x = q_0 t − q·r = −q·(r − β t) = −q·ρ.
-   So ρ is exactly the 3-vector that is conjugate to the 3-momentum q in the Bose-Einstein phase: C(q) = 1 + ∫D(ρ) cos(q·ρ/ħc) d³ρ is exact (plane waves, no FSI). Only "out" gets a time term in the LCMS because β points along out there. In the lab ρ_long also carries one, and that time term survives in Eq. 15.
+   So ρ is exactly the 3-vector that is conjugate to the 3-momentum q in the Bose-Einstein phase: C(q) = 1 + ∫D(ρ) cos(q·ρ/ħc) d³ρ is exact (plane waves, no FSI). Only "out" gets a time term in the LCMS because β points along out there. In the lab ρ_long also carries one, and that time term survives in Eq. 15 of Commun. Phys. 8, 55 (2025).
 4. The overall normalization of K cancels in all formulas (average or sum both work). Units: t in fm/c, so everything comes out in fm.
 
 ## 2. q_LCMS pair cut when filling D(ρ)
@@ -70,7 +70,7 @@ Why it is needed (stated + my physics reasoning):
 | Δq = 2πħc/(NΔρ) | 6.2 MeV/c | 4.12 MeV/c |
 | normalization | total integral incl. under/overflow | unit integral |
 | symmetrization | not stated | random sign ±ρ per pair |
-| FFT | Eq. 4, DFT on N³ grid | FFTW3 |
+| FFT | Eq. 4 of 2611.00996, DFT on N³ grid | FFTW3 |
 | fit range | sphere, |q| < q_max = 0.3 GeV/c (0.2/0.4 syst.) | cube 0 < q_i < 150 MeV/c |
 | errors on C(q) | uniform, rescaled to χ²/NDF = 1 | χ² |
 

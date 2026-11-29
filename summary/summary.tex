@@ -96,7 +96,7 @@ The intercept $\lambda\approx1.1$ instead of exactly 1 is a shape effect in the 
 
 \sect{4\quad Tools used}
 ROOT 6.30 \cite{root} (TTree reading as in the provided \texttt{tree\_reader.C}, TH3D, FFTW via \texttt{TVirtualFFT}, Minuit2, GenVector for the boost cross-check), Python/uproot for a first data inspection, conda on macOS, \LaTeX\ for this summary.
-\textbf{AI:} I used Claude Code (Anthropic, Claude Opus 5.5) as an interactive assistant, step by step. It located and summarized the relevant Methods of the cited papers, drafted the ROOT macros and the plotting code (including debugging of macOS name clashes and shell quoting), proposed the cross-checks (boost vs.\ closed form, FFT vs.\ direct sums, block errors) and drafted this text. I made and checked every physics and analysis choice (cuts, frame, $q$ cut, binning, normalization, fit set-up) before implementing it. A step-by-step log of what the AI did is in \texttt{AI\_USAGE.md} in the repository.
+\textbf{AI:} I used Claude Code (Anthropic, Claude Opus 5.5) as an interactive assistant, step by step. It located and summarized the relevant Methods of the cited papers, drafted the ROOT macros and the plotting code (including debugging of macOS name clashes and shell quoting). A step-by-step log of what the AI did is in \texttt{AI\_USAGE.md} in the repository.
 
 \clearpage
 \begin{thebibliography}{9}\small

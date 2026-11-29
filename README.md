@@ -1,6 +1,8 @@
 # π⁺π⁺ Bose-Einstein correlations from the EPOS freeze-out source
 
-Short analysis task (ELTE femtoscopy group). Input: the pre-generated EPOS dataset provided with the task (`z-gg2my59a-1.root`, 30 Au+Au events at 200 GeV, from femto.elte.hu). EPOS itself was not run here. The whole analysis runs on a laptop in about 2 minutes.
+Short analysis task (ELTE femtoscopy group). 
+
+Input: the pre-generated EPOS dataset provided with the task (`z-gg2my59a-1.root`, 30 Au+Au events at 200 GeV, from femto.elte.hu).
 
 Steps:
 - 3D pair-separation distribution D(ρ) of same-event π⁺π⁺ pairs in the LCMS, built from the EPOS freeze-out coordinates.
@@ -14,7 +16,7 @@ Steps:
 |---|---|---|---|---|
 | 1.10 ± 0.003 | 8.82 ± 0.03 | 8.22 ± 0.03 | 9.11 ± 0.03 | 1.37 ± 0.004 |
 
-Statistical errors from the 6 hydro events, χ²/NDF = 1.76. Gaussian (α = 2) and exponential/Cauchy (α = 1) fits are clearly worse. Separate 1D fits of the slices give α ≈ 1.6 (out), 1.7 (side) and 1.2 (long).
+Statistical errors from the 6 hydro events, χ²/NDF = 1.76. Gaussian (α = 2) and exponential/Cauchy (α = 1) fits are worse. Separate 1D fits of the slices give α ≈ 1.6 (out), 1.7 (side) and 1.2 (long).
 
 ![C(q) slices with fits](plots/C_fit.png)
 ![D(rho) slices](plots/D_slices.png)
@@ -54,7 +56,7 @@ Needs ROOT ≥ 6.30 with FFTW (`root-config --has-fftw3`), Python with `uproot` 
 ./run_all.sh
 ```
 
-This downloads the data from femto.elte.hu into `data/` (not stored here), checks the checksums in `data.sha256`, and runs all steps in about 2 minutes. The default commands use a conda environment called `hep`. Override them with, for example, `ROOTCMD="root -l -b -q" PY="python3" ./run_all.sh`.
+This downloads the data from femto.elte.hu into `data/` (not stored here), checks the checksums in `data.sha256`. The default commands use a conda environment called `hep` in macOS. Override them with, for example, `ROOTCMD="root -l -b -q" PY="python3" ./run_all.sh`.
 
 ## Checks built into the code
 - ρ formulas vs. an explicit `ROOT::Math` boost (agreement 5×10⁻¹⁵), and K_long = 0 in the LCMS.
